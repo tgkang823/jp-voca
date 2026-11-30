@@ -798,6 +798,9 @@ body.no-omit .omit{display:none}
 .sheet-head{position:sticky;top:-8px;z-index:3;background:var(--card);margin:0 -6px 8px;padding:8px 6px}
 .onb{inset:auto 0 0 0;height:100vh;height:100svh;box-sizing:border-box}
 .onb-card{max-height:calc(100svh - 32px)}
+
+/* ----- 2026-11 (27): the tapped kana is marked briefly, then fades ----- */
+.kc{transition:background-color .35s ease, color .35s ease}
 </style>
 </head>
 <body>
@@ -834,7 +837,7 @@ body.no-omit .omit{display:none}
   <label class="row"><span><b>예문 보기</b></span><span class="switch"><input type="checkbox" data-set="showEx"><span class="knob"></span></span></label>
   <label class="row"><span><b>카드의 ‘더 보기’ 펼쳐 두기</b><small>단어장 카드의 팁, 활용표, 과거형 연결을 처음부터 펼쳐서 보여 줘요.</small></span><span class="switch"><input type="checkbox" data-set="expand"><span class="knob"></span></span></label>
   <label class="row"><span><b>외운 단어 숨기기</b><small>외웠다고 체크한 단어를 단어장에서 빼요.</small></span><span class="switch"><input type="checkbox" data-set="hideLearned"><span class="knob"></span></span></label>
-  <label class="row"><span><b>카드가 바뀌면 자동으로 발음</b><small>복습 카드의 앞면이 일본어일 때 발음을 들려줘요.</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak"><span class="knob"></span></span></label>
+  <label class="row"><span><b>자동으로 소리 내기</b><small>새 단어 소개, 문제, 복습 카드가 나올 때 자동으로 읽어 줘요. 끄면 스피커 버튼을 누를 때만 소리가 나요.</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak"><span class="knob"></span></span></label>
   <div class="row" style="cursor:auto;display:block"><b>일본어 음성</b><small>발음이 끊기거나 기계음 같으면 ‘고품질’이나 ‘프리미엄’ 음성을 골라 보세요. 고르면 바로 들려 드려요.</small>
     <select id="voiceSel" class="vsel" aria-label="일본어 음성"></select>
   </div>
@@ -1213,9 +1216,9 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-11-27 (25)';
+const APP_VERSION = '2026-11-27 (29)';
 let speakTimer = 0;
-function speak(text){
+function speak(text, rate){
   if(!('speechSynthesis' in window)){ toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요.'); return; }
   if(!jaVoice) findVoice();
   clearTimeout(speakTimer);
@@ -1224,7 +1227,7 @@ function speak(text){
       if(speechSynthesis.paused) speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP'; if(jaVoice) u.voice = jaVoice;
-      u.rate = settings.slow ? 0.75 : 1;
+      u.rate = rate || (settings.slow ? 0.75 : 1);
       speechSynthesis.speak(u);
     }catch(e){ toast('발음을 재생하지 못했어요. 잠시 후 다시 눌러 보세요.'); }
   };
@@ -1409,6 +1412,7 @@ const KANA_RO = { あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:
   ぱ:'pa',ぴ:'pi',ぷ:'pu',ぺ:'pe',ぽ:'po',
   きゃ:'kya',きゅ:'kyu',きょ:'kyo',しゃ:'sha',しゅ:'shu',しょ:'sho',ちゃ:'cha',ちゅ:'chu',ちょ:'cho',にゃ:'nya',にゅ:'nyu',にょ:'nyo',ひゃ:'hya',ひゅ:'hyu',ひょ:'hyo',みゃ:'mya',みゅ:'myu',みょ:'myo',
   りゃ:'rya',りゅ:'ryu',りょ:'ryo',ぎゃ:'gya',ぎゅ:'gyu',ぎょ:'gyo',じゃ:'ja',じゅ:'ju',じょ:'jo',びゃ:'bya',びゅ:'byu',びょ:'byo',ぴゃ:'pya',ぴゅ:'pyu',ぴょ:'pyo' };
+let kanaHitT = 0;      // the tapped cell is marked for a moment only
 const toKataS = s => s.replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
 function kanaCell(k){
   if(!k) return '<span class="kc empty" aria-hidden="true"></span>';
@@ -1695,7 +1699,7 @@ function renderReview(){
     <section class="panel">
       <h2 class="ph">카드 설정</h2>
       <div class="field"><span><b>앞면</b><small>먼저 보여 줄 쪽을 골라요</small></span><div class="seg sm"><button type="button" data-front="ja" aria-pressed="${settings.front === 'ja'}">일본어</button><button type="button" data-front="ko" aria-pressed="${settings.front === 'ko'}">뜻</button></div></div>
-      <label class="field" style="cursor:pointer"><span><b>자동 발음</b><small>카드가 바뀌면 단어를 읽어 줘요</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak" ${settings.autoSpeak ? 'checked' : ''}><span class="knob"></span></span></label>
+      <label class="field" style="cursor:pointer"><span><b>자동으로 소리 내기</b><small>끄면 스피커 버튼을 누를 때만 소리가 나요</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak" ${settings.autoSpeak ? 'checked' : ''}><span class="knob"></span></span></label>
     </section>
   </div></div>`;
 }
@@ -1825,7 +1829,7 @@ function buildCheck(){
   else { quiz.wrong.push(qq.id); if(conv) markStudy(false); else { rate(qq.id, 0); noteWrong(qq.id); } learnMiss(qq); }
   save(); renderQuiz(); renderTabbar();
   armAutoNext(qq, qq.ok);
-  if(qq.ok) speak(conv ? sentSay(BYID[qq.id], qq.ctx) : sayText(BYID[qq.id], 'w'));
+  if(qq.ok && autoOn()) speak(conv ? sentSay(BYID[qq.id], qq.ctx) : sayText(BYID[qq.id], 'w'));
 }
 function buildHTML(qq, answered){
   const tx = x => qq.rich ? chunkHTML(x) : esc(x), rc = qq.rich ? ' rich' : '';
@@ -1893,7 +1897,7 @@ function makeOrderQ(it){
 }
 const curQ = ty => { const qq = quiz && !quiz.done && !quiz.intro ? quiz.qs[quiz.idx] : null; return qq && qq.type === ty ? qq : null; };
 function roleSay(){ const qq = curQ('role'); if(qq) speak(sentSay(BYID[qq.id], { reg:qq.ctx.reg, line:1 })); }
-function roleShow(){ const qq = curQ('role'); if(!qq || qq.shown) return; qq.shown = true; renderQuiz(); roleSay(); }
+function roleShow(){ const qq = curQ('role'); if(!qq || qq.shown) return; qq.shown = true; renderQuiz(); if(autoOn()) roleSay(); }
 function roleRate(ok){
   const qq = curQ('role'); if(!qq || !qq.shown || qq.picked !== null) return;
   qq.ok = !!ok; qq.picked = 0;
@@ -1933,7 +1937,7 @@ function startLearn(list, gram){
   quiz = { type:'meaning', learn:true, gram:!!gram, learnIds:ids, intro:{ idx:0 }, qs:[], idx:0, score:0, wrong:[], done:false, requeued:{} };
   if(view !== 'quiz') location.hash = 'quiz'; else render();
   window.scrollTo(0, 0);
-  speak(sayText(BYID[ids[0]], 'w'));
+  if(autoOn()) speak(sayText(BYID[ids[0]], 'w'));
 }
 function learnStep(d){
   if(!quiz || !quiz.intro) return;
@@ -1944,9 +1948,9 @@ function learnStep(d){
     const second = it => it.cat === 'gram' ? (orderLines(it).length ? 'order' : 'reverse') : buildOk(it) ? 'build' : qOk(it, 'listen') ? 'listen' : 'reverse';
     if(quiz.daily) dailyBuild(); else quiz.qs = shuffle(its.slice()).map(it => makeQ(it, 'meaning')).concat(shuffle(its.slice()).map(it => makeQ(it, second(it))));
     quiz.intro = null; quiz.idx = 0;
-    render(); window.scrollTo(0, 0); speakQuestion(); return;
+    render(); window.scrollTo(0, 0); autoQ(); return;
   }
-  quiz.intro.idx = k; render(); window.scrollTo(0, 0); speak(sayText(BYID[quiz.learnIds[k]], 'w'));
+  quiz.intro.idx = k; render(); window.scrollTo(0, 0); if(autoOn()) speak(sayText(BYID[quiz.learnIds[k]], 'w'));
 }
 /* a wrong answer in the learn flow comes back at the end (at most twice per word) */
 function learnMiss(qq){
@@ -2004,7 +2008,7 @@ function startDaily(){
   if(!quiz.intro && !quiz.qs.length){ quiz = null; toast('지금은 낼 문제가 없어요.'); return; }
   if(view !== 'quiz') location.hash = 'quiz'; else render();
   window.scrollTo(0, 0);
-  if(quiz.intro) speak(sayText(BYID[quiz.learnIds[0]], 'w')); else speakQuestion();
+  if(!autoOn()) {} else if(quiz.intro) speak(sayText(BYID[quiz.learnIds[0]], 'w')); else speakQuestion();
 }
 function dailyFinish(){ const t = today(); dailyDay = t; if(!days.includes(t)) days.push(t); save(); }
 function renderDailyDone(){
@@ -2151,7 +2155,7 @@ function startMixed(key){
   if(!qs.length){ toast('이 범위에서는 문제를 만들 수 없어요.'); return; }
   quiz = { type:'reply', mixed:true, qs, idx:0, score:0, wrong:[], done:false };
   if(view !== 'quiz') location.hash = 'quiz'; else render();
-  window.scrollTo(0, 0); speakQuestion();
+  window.scrollTo(0, 0); autoQ();
 }
 document.addEventListener('toggle', e => { if(e.target && e.target.classList && e.target.classList.contains('dprac')) pracOpen = e.target.open; }, true);
 function startTopicQuiz(type){
@@ -2166,8 +2170,11 @@ function startQuiz(ids, type){
   if(pool.length < 1){ toast('이 범위에서는 문제를 만들 수 없어요.'); return; }
   quiz = { type:ty, qs:pool.map(it => makeQ(it, ty)), idx:0, score:0, wrong:[], done:false };
   render();
-  speakQuestion();
+  autoQ();
 }
+/* sound plays on its own only when ‘자동으로 소리 내기’ is on; the speaker buttons always work */
+const autoOn = () => !!settings.autoSpeak;
+const autoQ = () => { if(autoOn()) speakQuestion(); };
 function speakQuestion(){ if(!quiz || quiz.done || quiz.intro) return; const qq = quiz.qs[quiz.idx], it = BYID[qq.id], ty = qtOf(qq); if(ty === 'listen') speak(sayText(it, 'w')); else if(ty === 'sentence' || CONV[ty]) speak(sentSay(it, qq.ctx)); }
 function pickOption(n){
   const qq = quiz.qs[quiz.idx]; if(!qq || !qq.opts || qq.picked !== null || n >= qq.opts.length) return;
@@ -2179,7 +2186,8 @@ function pickOption(n){
   else { quiz.wrong.push(qq.id); if(conv) markStudy(false); else { rate(qq.id, 0); noteWrong(qq.id); } learnMiss(qq); }
   save(); renderQuiz(); renderTabbar();
   armAutoNext(qq, right);
-  if(right && ty === 'reply') speak(sentSay(it, { reg:qq.ctx.reg, line:1 }));
+  if(!autoOn()) {}
+  else if(right && ty === 'reply') speak(sentSay(it, { reg:qq.ctx.reg, line:1 }));
   else if(right && ty === 'conj') speak(kana(qq.ans));
   else if(right && ty !== 'listen' && ty !== 'sentence') speak(sayText(it, 'w'));
 }
@@ -2196,7 +2204,7 @@ function nextQuestion(){
   quiz.idx++;
   if(quiz.idx >= quiz.qs.length){ quiz.done = true; if(quiz.learn) learnFinish(); if(quiz.daily) dailyFinish(); }
   render();
-  speakQuestion();
+  autoQ();
 }
 function optLabel(d, type, ctx){
   if(type === 'reply') return `<span class="jp sm" lang="ja">${rubyD(d.d[(ctx || sentCtx).reg][1][0])}</span>`;
@@ -2247,7 +2255,7 @@ function renderQuiz(){
   let prompt;
   if(qtype === 'meaning') prompt = `<span class="qlabel">이 단어의 뜻은?</span><div class="qbig" lang="ja">${ruby(it.w)}</div><button type="button" class="pill" data-say="w" data-i="${it.i}">${ICON.speaker}<span>듣기</span></button>`;
   else if(qtype === 'reading') prompt = `<span class="qlabel">읽는 법은?</span><div class="qbig" lang="ja">${esc(plain(it.w))}</div>`;
-  else if(qtype === 'listen') prompt = `<span class="qlabel">들리는 단어는?</span><button type="button" class="listen" data-say="w" data-i="${it.i}" aria-label="다시 듣기">${ICON.speakerLg}</button><span class="muted" style="font-size:.84rem">눌러서 다시 듣기</span>`;
+  else if(qtype === 'listen') prompt = `<span class="qlabel">들리는 단어는?</span><button type="button" class="listen" data-say="w" data-i="${it.i}" aria-label="듣기">${ICON.speakerLg}</button><span class="muted" style="font-size:.84rem">눌러서 듣기</span>`;
   else if(qtype === 'sentence') prompt = `<span class="qlabel">들리는 문장의 뜻은?</span><button type="button" class="listen" data-act="replaySentence" aria-label="문장 다시 듣기">${ICON.speakerLg}</button><div class="qtools">${qq.shown || qq.picked !== null ? '' : `<button type="button" class="chip" data-act="showSentence">글자로 보기</button>`}</div>${qq.shown && qq.picked === null ? `<p class="qsent" lang="ja">${rubyD(sentJa(it, qq.ctx))}</p>` : ''}`;
   else if(qtype === 'conj') prompt = `<span class="qlabel">${CJ_FORMS[qq.form]}은?</span><div class="qbig" lang="ja">${ruby(it.w)}</div><span class="muted" style="font-size:.9rem">${esc(it.m)}</span>`;
   else if(qtype === 'build') prompt = `<span class="qlabel">글자 조각으로 단어를 완성하세요</span><div class="qbig ko">${esc(it.m)}</div>${answered ? '' : `<button type="button" class="pill" data-say="w" data-i="${it.i}">${ICON.speaker}<span>소리 힌트</span></button>`}`;
@@ -2624,7 +2632,7 @@ document.addEventListener('click', e => {
   const obk = t.closest('[data-onbk]');
   if(obk){ const k = obk.dataset.onbk, v = obk.dataset.onbv; settings[k] = k === 'dailyLen' ? +v : k === 'furi' ? v === 'true' : v; const o = document.getElementById('onb'); if(o) o.innerHTML = onbHTML(); render(); return; }
   const kn = t.closest('[data-kana]');
-  if(kn){ speak(kn.dataset.kana); kn.classList.remove('hit'); void kn.offsetWidth; kn.classList.add('hit'); return; }
+  if(kn){ speak('、' + toKataS(kn.dataset.kana) + '。', settings.slow ? 0.5 : 0.6); document.querySelectorAll('.kc.hit').forEach(e => e.classList.remove('hit')); kn.classList.add('hit'); clearTimeout(kanaHitT); kanaHitT = setTimeout(() => kn.classList.remove('hit'), 700); return; }
   const km = t.closest('[data-kanamode]');
   if(km){ ui.kana = km.dataset.kanamode; save(); renderKana(); return; }
   const srg = t.closest('[data-setreg]');
@@ -2696,7 +2704,7 @@ function doAction(a){
     case 'replaySentence': speakQuestion(); break;
     case 'showSentence': if(quiz && !quiz.done){ quiz.qs[quiz.idx].shown = true; renderQuiz(); } break;
     case 'toggleFuri': settings.furi = !settings.furi; save(); render(); break;
-    case 'toggleSlow': settings.slow = !settings.slow; save(); syncSegs(); if(quiz && !quiz.done){ renderQuiz(); speakQuestion(); } break;
+    case 'toggleSlow': settings.slow = !settings.slow; save(); syncSegs(); if(quiz && !quiz.done){ renderQuiz(); autoQ(); } break;
     case 'startQuiz': startQuiz(); break;
     case 'nextQuestion': nextQuestion(); break;
     case 'buildCheck': buildCheck(); break;
