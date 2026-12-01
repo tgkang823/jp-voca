@@ -801,6 +801,9 @@ body.no-omit .omit{display:none}
 
 /* ----- 2026-11 (27): the tapped kana is marked briefly, then fades ----- */
 .kc{transition:background-color .35s ease, color .35s ease}
+
+/* ----- 2026-11 (30): kana cells show the romaji only ----- */
+.kc-k{font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-size:calc(.8rem * var(--fs));font-weight:600;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -1216,9 +1219,12 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-11-27 (29)';
+const APP_VERSION = '2026-11-27 (31)';
 let speakTimer = 0;
+const setDuck = () => { try{ if(navigator.audioSession && navigator.audioSession.type !== 'transient') navigator.audioSession.type = 'transient'; }catch(e){} };
+setDuck();
 function speak(text, rate){
+  setDuck();
   if(!('speechSynthesis' in window)){ toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요.'); return; }
   if(!jaVoice) findVoice();
   clearTimeout(speakTimer);
@@ -1398,13 +1404,6 @@ const KANA_BASIC = [['あ','い','う','え','お'],['か','き','く','け','�
   ['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','','','を'],['ん','','','','']];
 const KANA_DAKU = [['が','ぎ','ぐ','げ','ご'],['ざ','じ','ず','ぜ','ぞ'],['だ','ぢ','づ','で','ど'],['ば','び','ぶ','べ','ぼ'],['ぱ','ぴ','ぷ','ぺ','ぽ']];
 const KANA_YOON = ['き','し','ち','に','ひ','み','り','ぎ','じ','び','ぴ'].map(c => ['ゃ','ゅ','ょ'].map(s => c + s));
-/* how each kana sounds, written in hangul (the voiceless k/t sounds are shown aspirated, as most learner charts do) */
-const KANA_KO = { あ:'아',い:'이',う:'우',え:'에',お:'오',か:'카',き:'키',く:'쿠',け:'케',こ:'코',さ:'사',し:'시',す:'스',せ:'세',そ:'소',た:'타',ち:'치',つ:'츠',て:'테',と:'토',
-  な:'나',に:'니',ぬ:'누',ね:'네',の:'노',は:'하',ひ:'히',ふ:'후',へ:'헤',ほ:'호',ま:'마',み:'미',む:'무',め:'메',も:'모',や:'야',ゆ:'유',よ:'요',ら:'라',り:'리',る:'루',れ:'레',ろ:'로',
-  わ:'와',を:'오',ん:'응',が:'가',ぎ:'기',ぐ:'구',げ:'게',ご:'고',ざ:'자',じ:'지',ず:'즈',ぜ:'제',ぞ:'조',だ:'다',ぢ:'지',づ:'즈',で:'데',ど:'도',ば:'바',び:'비',ぶ:'부',べ:'베',ぼ:'보',
-  ぱ:'파',ぴ:'피',ぷ:'푸',ぺ:'페',ぽ:'포',
-  きゃ:'캬',きゅ:'큐',きょ:'쿄',しゃ:'샤',しゅ:'슈',しょ:'쇼',ちゃ:'차',ちゅ:'추',ちょ:'초',にゃ:'냐',にゅ:'뉴',にょ:'뇨',ひゃ:'햐',ひゅ:'휴',ひょ:'효',みゃ:'먀',みゅ:'뮤',みょ:'묘',
-  りゃ:'랴',りゅ:'류',りょ:'료',ぎゃ:'갸',ぎゅ:'규',ぎょ:'교',じゃ:'자',じゅ:'주',じょ:'조',びゃ:'뱌',びゅ:'뷰',びょ:'뵤',ぴゃ:'퍄',ぴゅ:'퓨',ぴょ:'표' };
 /* Hepburn romanisation */
 const KANA_RO = { あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',
   な:'na',に:'ni',ぬ:'nu',ね:'ne',の:'no',は:'ha',ひ:'hi',ふ:'fu',へ:'he',ほ:'ho',ま:'ma',み:'mi',む:'mu',め:'me',も:'mo',や:'ya',ゆ:'yu',よ:'yo',ら:'ra',り:'ri',る:'ru',れ:'re',ろ:'ro',
@@ -1417,23 +1416,23 @@ const toKataS = s => s.replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCo
 function kanaCell(k){
   if(!k) return '<span class="kc empty" aria-hidden="true"></span>';
   const m = ui.kana || 'h', kt = toKataS(k), main = m === 'k' ? kt : k;
-  return `<button type="button" class="kc" data-kana="${main}" aria-label="${main} ${KANA_KO[k]} ${KANA_RO[k]}"><span class="kc-j" lang="ja">${main}${m === 'b' ? `<small>${kt}</small>` : ''}</span><span class="kc-k">${KANA_KO[k]}<i>${KANA_RO[k]}</i></span></button>`;
+  return `<button type="button" class="kc" data-kana="${main}" aria-label="${main} ${KANA_RO[k]}"><span class="kc-j" lang="ja">${main}${m === 'b' ? `<small>${kt}</small>` : ''}</span><span class="kc-k">${KANA_RO[k]}</span></button>`;
 }
 function renderKana(){
   const m = ui.kana || 'h';
   const grid = (rows, cols) => `<div class="kgrid c${cols}">${rows.map(r => r.map(kanaCell).join('')).join('')}</div>`;
   viewEl.innerHTML = `<div class="wrap narrow"><div class="stack">
     <div class="kmode"><div class="seg sm" role="group" aria-label="글자 종류">${[['h', '히라가나'], ['k', '가타카나'], ['b', '함께 보기']].map(([k, n]) => `<button type="button" data-kanamode="${k}" aria-pressed="${m === k}">${n}</button>`).join('')}</div></div>
-    <p class="tip" style="margin:0 4px">글자를 누르면 발음을 들을 수 있어요. 글자 아래는 한글 발음과 로마자예요.</p>
+    <p class="tip" style="margin:0 4px">글자를 누르면 발음을 들을 수 있어요. 글자 아래는 로마자 표기예요.</p>
     <section class="panel"><h2 class="ph">기본 글자<small>46자</small></h2>${grid(KANA_BASIC, 5)}</section>
-    <section class="panel"><h2 class="ph">탁음·반탁음<small lang="ko">が·ぱ처럼 점이나 동그라미가 붙은 글자</small></h2>${grid(KANA_DAKU, 5)}</section>
+    <section class="panel"><h2 class="ph">탁음·반탁음<small>점·동그라미가 붙은 글자</small></h2>${grid(KANA_DAKU, 5)}</section>
     <section class="panel"><h2 class="ph">요음<small>작은 ゃ·ゅ·ょ가 붙은 글자</small></h2>${grid(KANA_YOON, 3)}</section>
     <section class="panel knotes"><h2 class="ph">알아 두기</h2>
-      <p><b lang="ja">${m === 'k' ? 'ッ' : 'っ'}</b> 작은 つ(tsu)는 다음 글자 소리를 한 박자 멈췄다가 내요. <span lang="ja">${m === 'k' ? 'ベッド' : 'きって'}</span> → ${m === 'k' ? '벳도' : '킷테'}</p>
-      <p><b lang="ja">ー</b> 가타카나의 긴 줄은 앞 소리를 길게 늘여요. <span lang="ja">コーヒー</span> → 코-히-</p>
-      <p><b lang="ja">ん</b> 뒤에 오는 소리에 따라 ‘ㄴ·ㅁ·ㅇ’처럼 들려요. <span lang="ja">さんぽ</span>(삼포), <span lang="ja">にほん</span>(니홍)</p>
-      <p><b lang="ja">は·へ·を</b> 조사로 쓸 때는 ‘와·에·오’(wa·e·o)로 읽어요. <span lang="ja">わたしは</span> → 와타시와</p>
-      <p><b lang="ja">か·た</b> 단어 첫머리에서는 ‘가·다’에 가깝게 들리기도 해요. 표에는 ‘카·타’로 적었어요.</p>
+      <p><b lang="ja">${m === 'k' ? 'ッ' : 'っ'}</b> 작은 つ(tsu)는 다음 글자 소리를 한 박자 멈췄다가 내요. <span lang="ja">${m === 'k' ? 'ベッド' : 'きって'}</span> → ${m === 'k' ? 'beddo' : 'kitte'}</p>
+      <p><b lang="ja">ー</b> 가타카나의 긴 줄은 앞 소리를 길게 늘여요. <span lang="ja">コーヒー</span> → kōhī</p>
+      <p><b lang="ja">ん</b> 뒤에 오는 소리에 따라 ‘ㄴ·ㅁ·ㅇ’처럼 들려요. <span lang="ja">さんぽ</span>(sanpo), <span lang="ja">にほん</span>(nihon)</p>
+      <p><b lang="ja">は·へ·を</b> 조사로 쓸 때는 ‘와·에·오’(wa·e·o)로 읽어요. <span lang="ja">わたしは</span> → watashi wa</p>
+      <p><b lang="ja">か·た</b> 단어 첫머리에서는 우리말 ‘가·다’에 가깝게 들리기도 해요.</p>
     </section>
   </div></div>`;
 }
