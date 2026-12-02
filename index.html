@@ -844,6 +844,7 @@ body.no-omit .omit{display:none}
   <div class="row" style="cursor:auto;display:block"><b>일본어 음성</b><small>발음이 끊기거나 기계음 같으면 ‘고품질’이나 ‘프리미엄’ 음성을 골라 보세요. 고르면 바로 들려 드려요.</small>
     <select id="voiceSel" class="vsel" aria-label="일본어 음성"></select>
   </div>
+  <a class="row linkrow" href="voice-test.html" style="text-decoration:none"><span><b>음성 테스트</b><small>녹음 파일 음성과 지금 음성을 비교하고, 재생할 때 음악이 멈추는지 확인해요.</small></span></a>
   <div class="row" style="cursor:auto"><span><b>읽는 방식</b><small>‘후리가나대로’는 화면의 읽기 그대로 발음해요. ‘자연스럽게’는 억양이 더 자연스럽지만 가끔 다르게 읽을 수 있어요.</small></span><div class="seg sm" id="readSeg"><button type="button" data-readmode="exact">후리가나대로</button><button type="button" data-readmode="natural">자연스럽게</button></div></div>
   <label class="row"><span><b>천천히 읽기</b><small>발음 듣기 속도를 느리게 해요.</small></span><span class="switch"><input type="checkbox" data-set="slow"><span class="knob"></span></span></label>
   <label class="row"><span><b>정답이면 자동으로 넘어가기</b><small>문제를 맞히면 잠깐 보여 주고 다음 문제로 가요. 틀리면 기다려요.</small></span><span class="switch"><input type="checkbox" data-set="autoNext"><span class="knob"></span></span></label>
@@ -1219,7 +1220,7 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-11-27 (31)';
+const APP_VERSION = '2026-12-02 (32)';
 let speakTimer = 0;
 const setDuck = () => { try{ if(navigator.audioSession && navigator.audioSession.type !== 'transient') navigator.audioSession.type = 'transient'; }catch(e){} };
 setDuck();
