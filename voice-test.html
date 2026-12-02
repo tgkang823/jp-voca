@@ -16,58 +16,70 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--paper)}
 body{color:var(--text);font:16px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:52px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gut{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-bottom:10px}
+.top-in{display:flex;align-items:center;gap:10px;min-height:52px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:14px;background:var(--chip);color:var(--text);text-decoration:none;font-weight:700;font-size:15px}
 .back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
-.wrap{max-width:720px;margin:0 auto;padding-top:18px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font:400 32px/1.1 Jua,system-ui,sans-serif;margin:0 0 6px;color:var(--ink)}
-.lead{margin:0 0 14px;color:var(--muted)}
-.how{margin:0 0 16px;padding:12px 14px 12px 32px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:15px}
-.how li{margin:2px 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px;margin-bottom:16px}
+.ttl{font:400 22px/1.1 Jua,system-ui,sans-serif;color:var(--ink);margin:0}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 10px 10px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.nav{width:44px;height:44px;border-radius:14px;border:0;background:var(--chip);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.nav::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
+.nav.next::before{transform:rotate(-135deg);margin-left:-4px}
+.mid{text-align:center}
+.tag{font-size:13px;color:var(--muted);margin:0}
+.ja{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;font-size:19px;line-height:2;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+rt{font-size:11px;color:var(--muted)}
+.ko{margin:0;color:var(--muted);font-size:14px}
+.wrap{padding-top:14px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.load{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.meter{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:12px;margin-bottom:6px}
 .row{display:grid;gap:6px}
 .lab{font-weight:700;font-size:15px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 0;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--text);font:inherit;font-size:15px;padding:6px 10px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:transparent;font-weight:700}
 .hint{font-size:14px;color:var(--muted);margin:0}
-.status{font-size:14px;background:var(--chip);border-radius:12px;padding:8px 12px;margin:0}
-.list{display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px 16px}
-.tag{font-size:13px;color:var(--muted);margin:0 0 2px}
-.ja{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;font-size:20px;line-height:2.1;margin:0;word-break:keep-all;overflow-wrap:anywhere}
-rt{font-size:11px;color:var(--muted)}
-.ko{margin:0 0 12px;color:var(--muted);font-size:15px}
-.eng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.eng button{min-height:52px;border-radius:14px;border:0;background:var(--btn);color:var(--btn-ink);font:inherit;font-size:14px;font-weight:700;line-height:1.2;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent}
-.eng button small{font-weight:500;font-size:12px;opacity:.8}
+h2{font:400 19px/1.2 Jua,system-ui,sans-serif;margin:18px 0 2px;color:var(--ink)}
+.gnote{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.eng{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.eng button{min-height:48px;border-radius:14px;border:0;background:var(--btn);color:var(--btn-ink);font:inherit;font-size:14px;font-weight:700;line-height:1.25;padding:6px 4px;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.eng button[lang=ja]{font-family:"Zen Maru Gothic",system-ui,sans-serif}
 .eng button.dev{background:var(--chip);color:var(--text)}
 .eng button.on{background:var(--now);color:var(--now-ink)}
-.eng button:focus-visible,.seg button:focus-visible,.back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.foot{margin-top:18px;font-size:14px;color:var(--muted)}
+.eng button:disabled{opacity:.45}
+button:focus-visible,.back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.foot{margin-top:22px;font-size:13px;color:var(--muted)}
 .foot p{margin:0 0 6px}
-@media(max-width:520px){.eng{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:28px}}
+@media(max-width:620px){.eng{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><a class="back" href="./">앱으로</a></div></header>
-<main class="wrap">
-  <h1>음성 테스트</h1>
-  <p class="lead">같은 문장을 네 가지 목소리로 들어보고, 음악이 멈추는지 확인해요.</p>
-  <ol class="how">
-    <li>음악 앱에서 노래를 틀어 두세요.</li>
-    <li>여기로 돌아와 아래 설정을 고르고 버튼을 눌러 보세요.</li>
-    <li>노래가 계속 나오는지, 작아졌다 돌아오는지, 멈추는지 확인해요.</li>
-  </ol>
+<header class="top">
+  <div class="gut">
+    <div class="top-in"><a class="back" href="./">앱으로</a><h1 class="ttl">음성 테스트</h1></div>
+    <div class="sent">
+      <button type="button" class="nav prev" id="prev" aria-label="이전 문장"></button>
+      <div class="mid" aria-live="polite">
+        <p class="tag" id="tag"></p>
+        <p class="ja" lang="ja" id="ja"></p>
+        <p class="ko" id="ko"></p>
+      </div>
+      <button type="button" class="nav next" id="next" aria-label="다음 문장"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap gut">
+  <div class="load" id="load" role="status"><span id="loadTxt">목소리 파일을 불러오는 중이에요.</span><div class="meter" aria-hidden="true"><i id="bar"></i></div></div>
 
   <section class="panel" aria-label="재생 설정">
     <div class="row">
       <span class="lab" id="mlab">음악과 함께 들을 때</span>
       <div class="seg" role="group" aria-labelledby="mlab" id="mode">
-        <button type="button" data-v="ambient" aria-pressed="true">음악 유지</button>
-        <button type="button" data-v="transient" aria-pressed="false">음악 줄이기</button>
-        <button type="button" data-v="auto" aria-pressed="false">기본값</button>
+        <button type="button" data-v="auto" aria-pressed="true">기본값</button>
+        <button type="button" data-v="ambient" aria-pressed="false">음악 유지</button>
       </div>
       <p class="hint" id="mhint"></p>
     </div>
@@ -78,19 +90,19 @@ rt{font-size:11px;color:var(--muted)}
         <button type="button" data-v="0.75" aria-pressed="false">천천히</button>
       </div>
     </div>
-    <p class="status" id="support"></p>
   </section>
 
-  <div class="list" id="list"></div>
+  <div id="groups"></div>
 
   <div class="foot">
-    <p>기기 음성은 지금 앱이 쓰는 방식이에요. 설정에서 고른 일본어 음성으로 읽어요.</p>
-    <p>Open JTalk와 Kokoro는 미리 만들어 둔 녹음 파일이에요. 한자는 앱의 후리가나대로 읽게 했어요. 녹음 파일은 인터넷이 연결되어 있을 때 재생돼요.</p>
+    <p>화살표로 문장을 바꾸고, 목소리를 눌러 같은 문장으로 비교해 보세요. 소리 크기는 모두 같은 수준으로 맞췄어요. 기기 음성만 휴대폰이 직접 읽는 소리라 크기가 다를 수 있어요.</p>
+    <p lang="ja">VOICEVOX Nemo / VOICEVOX:四国めたん / VOICEVOX:春日部つむぎ / VOICEVOX:WhiteCUL / VOICEVOX:東北イタコ / VOICEVOX:玄野武宏</p>
   </div>
 </main>
 
 <script>
 {
+const PACK='voice-test-data.bin?v=3';
 const S=[
  {id:'w1',tag:'단어',ja:'<ruby>約束<rt>やくそく</rt></ruby>',plain:'約束',ko:'약속'},
  {id:'s1',tag:'예문',ja:'<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るかもしれません。',plain:'あしたは雨が降るかもしれません。',ko:'내일은 비가 올지도 몰라요.'},
@@ -98,36 +110,42 @@ const S=[
  {id:'c2',tag:'상황별 대화',ja:'うん、<ruby>特<rt>とく</rt></ruby>に<ruby>予定<rt>よてい</rt></ruby>はないよ。',plain:'うん、特に予定はないよ。',ko:'응, 특별한 일정 없어.'},
  {id:'c3',tag:'상황별 대화',ja:'<ruby>新<rt>あたら</rt></ruby>しい<ruby>映画<rt>えいが</rt></ruby>、<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない？',plain:'新しい映画、見に行かない？',ko:'새로 나온 영화 보러 안 갈래?'},
  {id:'a1',tag:'맞장구',ja:'へえ、そうなんだ。',plain:'へえ、そうなんだ。',ko:'아, 그렇구나.'},
- {id:'k1',tag:'존댓말',ja:'すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>言<rt>い</rt></ruby>っていただけますか。',plain:'すみません、もう一度言っていただけますか。',ko:'죄송한데, 한 번 더 말씀해 주시겠어요?'}
+ {id:'k1',tag:'존댓말',ja:'すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>言<rt>い</rt></ruby>っていただけますか。',plain:'すみません、もう一度言っていただけますか。',ko:'죄송한데, 한 번 더 말씀해 주시겠어요?'},
+ {id:'l1',tag:'쉼표 두 번',ja:'そうだね、じゃあ、<ruby>駅前<rt>えきまえ</rt></ruby>のカフェで<ruby>会<rt>あ</rt></ruby>おうか。',plain:'そうだね、じゃあ、駅前のカフェで会おうか。',ko:'그러네, 그럼 역 앞 카페에서 만날까?'}
 ];
-const E=[
- {k:'dev',name:'기기 음성',sub:'지금 앱'},
- {k:'ojt',name:'Open JTalk',sub:'파일'},
- {k:'jf_alpha',name:'Kokoro',sub:'여성 · 파일'},
- {k:'jm_kumo',name:'Kokoro',sub:'남성 · 파일'}
+const G=[
+ {name:'VOICEVOX Nemo',note:'캐릭터가 없는 일반 목소리예요.',v:[['nf1','여성 1'],['nf2','여성 2'],['nf3','여성 3'],['nf4','여성 4'],['nf5','여성 5'],['nf6','여성 6'],['nm1','남성 1'],['nm2','남성 2'],['nm3','남성 3']]},
+ {name:'VOICEVOX 캐릭터',note:'캐릭터 목소리예요. 앞의 넷은 여성, 마지막은 남성이에요.',ja:1,v:[['metan','四国めたん'],['tsumugi','春日部つむぎ'],['whitecul','WhiteCUL'],['itako','東北イタコ'],['takehiro','玄野武宏']]},
+ {name:'Kokoro',note:'쉼표에서 쉬도록 고친 목소리예요.',v:[['kf1','여성 1'],['kf2','여성 2'],['kf3','여성 3'],['kf4','여성 4'],['km1','남성']]},
+ {name:'기기 음성',note:'지금 앱이 쓰는 방식이에요. 비교용이에요.',v:[['dev','기기 음성']]}
 ];
-let mode='ambient',rate=1,cur=null;
+let mode='auto',rate=1,cur=null,idx=2,buf=null,index=null,base=0;
+const urls={};
 const audio=new Audio();audio.preload='auto';
 const $=s=>document.querySelector(s);
 const hasAS=()=>{try{return !!(navigator.audioSession&&'type' in navigator.audioSession)}catch(e){return false}};
-const hints={ambient:'음악을 그대로 두고 같이 재생해요. 무음 모드(벨소리 끔)에서는 소리가 안 날 수 있어요.',transient:'재생하는 동안 음악 소리를 잠깐 줄여요.',auto:'브라우저 기본 동작이에요.'};
+const hints={auto:'무음 모드에서도 소리가 나요. 대신 틀어 둔 음악은 멈춰요.',ambient:'음악을 그대로 두고 같이 재생해요. 무음 모드(벨소리 끔)에서는 소리가 안 나요.'};
 let savedURI='';
 try{const d=JSON.parse(localStorage.getItem('jp-vocab-v2')||'{}');savedURI=(d.settings&&d.settings.voiceURI)||''}catch(e){}
-function setSupport(){
-  $('#support').textContent=hasAS()?'오디오 세션 설정을 쓸 수 있어요. 현재: '+({ambient:'음악 유지',transient:'음악 줄이기',auto:'기본값'}[navigator.audioSession.type]||navigator.audioSession.type)+'.':'이 브라우저는 오디오 세션 설정을 지원하지 않아요. 이 경우 음악 유지·줄이기가 적용되지 않아요.';
-  $('#mhint').textContent=hints[mode];
-}
-function applyMode(){try{if(hasAS()&&navigator.audioSession.type!==mode)navigator.audioSession.type=mode}catch(e){}setSupport()}
+function setHint(){$('#mhint').textContent=hints[mode]+(mode==='ambient'&&!hasAS()?' 이 브라우저는 이 설정을 지원하지 않아요.':'')}
+function applyMode(){try{if(hasAS()&&navigator.audioSession.type!==mode)navigator.audioSession.type=mode}catch(e){}}
 function clearOn(){document.querySelectorAll('.eng button.on').forEach(b=>b.classList.remove('on'))}
-function stopAll(){try{audio.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}clearOn()}
+function stopAll(){try{audio.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}clearOn();cur=null}
 function score(v){const s=(v.voiceURI+' '+v.name).toLowerCase();return (/premium|프리미엄/.test(s)?30:/enhanced|고품질|향상/.test(s)?20:/compact|eloquence/.test(s)?-5:0)+(/kyoko|o-ren|otoya|hattori|yuna|google/.test(s)?3:0)+(v.localService?1:0)}
 function jaVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ja([-_]|$)/i.test(x.lang));return (savedURI&&v.find(x=>x.voiceURI===savedURI))||v.sort((a,b)=>score(b)-score(a))[0]||null}catch(e){return null}}
+function show(){const s=S[idx];$('#tag').textContent=s.tag+' · '+(idx+1)+' / '+S.length;$('#ja').innerHTML=s.ja;$('#ko').textContent=s.ko}
+function go(d){stopAll();idx=(idx+d+S.length)%S.length;show()}
+function clip(key){
+  if(urls[key])return urls[key];
+  const e=index&&index[key];if(!e||!buf)return null;
+  return urls[key]=URL.createObjectURL(new Blob([buf.slice(base+e[0],base+e[0]+e[1])],{type:'audio/mpeg'}));
+}
 function play(btn){
-  const s=S.find(x=>x.id===btn.dataset.s),k=btn.dataset.k;
+  const s=S[idx],k=btn.dataset.k;
   if(btn.classList.contains('on')){stopAll();return}
-  stopAll();btn.classList.add('on');cur=btn;
-  applyMode();
+  stopAll();applyMode();
   if(k==='dev'){
+    btn.classList.add('on');cur=btn;
     try{
       const u=new SpeechSynthesisUtterance(s.plain);u.lang='ja-JP';u.rate=rate;const v=jaVoice();if(v)u.voice=v;
       u.onend=u.onerror=()=>{if(cur===btn)btn.classList.remove('on')};
@@ -135,20 +153,42 @@ function play(btn){
     }catch(e){btn.classList.remove('on')}
     return;
   }
-  audio.src='audio/'+s.id+'_'+k+'.mp3';
+  const url=clip(s.id+'_'+k);if(!url)return;
+  btn.classList.add('on');cur=btn;
+  audio.src=url;
   audio.defaultPlaybackRate=rate;audio.playbackRate=rate;
   try{audio.preservesPitch=true;audio.webkitPreservesPitch=true}catch(e){}
   audio.onended=audio.onerror=()=>{if(cur===btn)btn.classList.remove('on')};
   audio.onloadedmetadata=()=>{audio.playbackRate=rate};
   const p=audio.play();if(p&&p.catch)p.catch(()=>btn.classList.remove('on'));
 }
-$('#list').innerHTML=S.map(s=>`<article class="card"><p class="tag">${s.tag}</p><p class="ja" lang="ja">${s.ja}</p><p class="ko">${s.ko}</p><div class="eng">${E.map(e=>`<button type="button" class="${e.k==='dev'?'dev':''}" data-s="${s.id}" data-k="${e.k}" aria-label="${e.name} ${e.sub}로 듣기">${e.name}<small>${e.sub}</small></button>`).join('')}</div></article>`).join('');
-$('#list').addEventListener('click',ev=>{const b=ev.target.closest('.eng button');if(b)play(b)});
+function setReady(ok){document.querySelectorAll('.eng button:not(.dev)').forEach(b=>b.disabled=!ok)}
+async function load(){
+  try{
+    const res=await fetch(PACK);if(!res.ok)throw new Error(res.status);
+    const total=+res.headers.get('content-length')||0;let got=0;const parts=[];
+    if(res.body&&res.body.getReader){
+      const rd=res.body.getReader();
+      for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(total){const pc=Math.min(100,Math.round(got/total*100));$('#bar').style.width=pc+'%';$('#loadTxt').textContent='목소리 파일을 불러오는 중이에요. '+pc+'%'}}
+      const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+      buf=all.buffer;
+    }else buf=await res.arrayBuffer();
+    const n=new DataView(buf).getUint32(0,true);
+    index=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));base=4+n;
+    $('#load').hidden=true;setReady(true);
+  }catch(e){
+    $('#loadTxt').textContent='목소리 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.';$('#bar').style.width='0';
+  }
+}
+$('#groups').innerHTML=G.map(g=>`<section><h2>${g.name}</h2><p class="gnote">${g.note}</p><div class="eng">${g.v.map(([k,n])=>`<button type="button" class="${k==='dev'?'dev':''}" data-k="${k}"${g.ja?' lang="ja"':''} aria-label="${g.name} ${n}로 듣기">${n}</button>`).join('')}</div></section>`).join('');
+$('#groups').addEventListener('click',ev=>{const b=ev.target.closest('.eng button');if(b&&!b.disabled)play(b)});
+$('#prev').addEventListener('click',()=>go(-1));
+$('#next').addEventListener('click',()=>go(1));
 function seg(id,cb){const g=$(id);g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
-seg('#mode',v=>{mode=v;stopAll();applyMode()});
+seg('#mode',v=>{mode=v;stopAll();applyMode();setHint()});
 seg('#speed',v=>{rate=parseFloat(v);audio.playbackRate=rate});
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
-setSupport();
+show();setHint();setReady(false);load();
 }
 </script>
 </body>
