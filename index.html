@@ -849,7 +849,7 @@ body.no-omit .omit{display:none}
     <div class="vox-bar" id="voxBar" hidden><span></span></div>
     <div class="vox-act"><button type="button" class="btn ghost" data-act="voxDl" id="voxBtn">내려받기</button><button type="button" class="text-btn" data-act="voxDel" id="voxDel" hidden>지우기</button></div>
   </div>
-  <label class="row"><span><b>녹음 음성으로 듣기</b><small>내려받은 녹음 음성으로 읽어요. 무음 모드에서는 소리가 나지 않고, 소리가 날 때는 틀어 둔 음악이 멈춰요. 끄면 기기 음성으로 읽어요.</small></span><span class="switch"><input type="checkbox" data-set="voxOn"><span class="knob"></span></span></label>
+  <label class="row"><span><b>녹음 음성으로 듣기</b><small>내려받은 녹음 음성으로 읽어요. 틀어 둔 음악은 멈추지 않고 같이 들려요. 무음 모드에서는 음성이 나지 않아요. 끄면 기기 음성으로 읽어요.</small></span><span class="switch"><input type="checkbox" data-set="voxOn"><span class="knob"></span></span></label>
   <div class="row" style="cursor:auto;display:block"><b>기기 음성</b><small>녹음 음성이 없을 때 읽는 목소리예요. 발음이 끊기거나 기계음 같으면 ‘고품질’이나 ‘프리미엄’ 음성을 골라 보세요. 고르면 바로 들려 드려요.</small>
     <select id="voiceSel" class="vsel" aria-label="일본어 음성"></select>
   </div>
@@ -1229,7 +1229,7 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-12-02 (34)';
+const APP_VERSION = '2026-12-03 (35)';
 let speakTimer = 0;
 /* ---------- recorded voice: VOICEVOX clips, downloaded once and kept in IndexedDB ----------
    Lookups use the written (kanji) form of what is spoken plus the speaker ('f' / 'm').
@@ -1253,9 +1253,10 @@ function voxParts(text, role){
   const keys = segs.map((t, i) => voxKey(t, segs.length > 1 ? (i % 2 ? 'm' : 'f') : role));
   return keys.every(Boolean) ? keys : null;
 }
-/* recorded clips play as 'transient-solo': silent while the phone is in silent mode, and other audio (music) stops
-   while a clip plays. The device voice is not affected by this setting. */
-const setAudioMode = () => { try{ if(navigator.audioSession){ const t = voxOn() ? 'transient-solo' : 'auto'; if(navigator.audioSession.type !== t) navigator.audioSession.type = t; } }catch(e){} };
+/* recorded clips play as 'ambient': they mix with other audio (music keeps playing, in silent mode too) and are
+   silent while the phone is in silent mode. A web page cannot tell whether the phone is in silent mode, so the
+   two modes cannot be treated differently. The device voice is not affected by this setting. */
+const setAudioMode = () => { try{ if(navigator.audioSession){ const t = voxOn() ? 'ambient' : 'auto'; if(navigator.audioSession.type !== t) navigator.audioSession.type = t; } }catch(e){} };
 const idbReq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 function voxOpen(){
   if(vox.db) return Promise.resolve(vox.db);
