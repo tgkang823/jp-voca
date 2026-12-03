@@ -485,6 +485,10 @@ body.no-omit .omit{display:none}
 .danger{width:100%;height:48px;border-radius:12px;border:1px solid var(--shu);background:transparent;color:var(--shu);font-weight:700}
 .danger.armed{background:var(--shu);color:#fff}
 .fine{font-size:.82rem;color:var(--muted);line-height:1.65;margin:12px 0 0}
+.vox-act{display:flex;align-items:center;gap:14px;margin-top:10px}
+.vox-act .btn{flex:0 0 auto;height:44px;margin-top:0;font-size:.95rem;font-weight:700}
+.vox-bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:10px}
+.vox-bar span{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--paper);padding:11px 16px;border-radius:12px;font-size:.9rem;max-width:min(92vw,440px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -841,11 +845,15 @@ body.no-omit .omit{display:none}
   <label class="row"><span><b>카드의 ‘더 보기’ 펼쳐 두기</b><small>단어장 카드의 팁, 활용표, 과거형 연결을 처음부터 펼쳐서 보여 줘요.</small></span><span class="switch"><input type="checkbox" data-set="expand"><span class="knob"></span></span></label>
   <label class="row"><span><b>외운 단어 숨기기</b><small>외웠다고 체크한 단어를 단어장에서 빼요.</small></span><span class="switch"><input type="checkbox" data-set="hideLearned"><span class="knob"></span></span></label>
   <label class="row"><span><b>자동으로 소리 내기</b><small>새 단어 소개, 문제, 복습 카드가 나올 때 자동으로 읽어 줘요. 끄면 스피커 버튼을 누를 때만 소리가 나요.</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak"><span class="knob"></span></span></label>
-  <div class="row" style="cursor:auto;display:block"><b>일본어 음성</b><small>발음이 끊기거나 기계음 같으면 ‘고품질’이나 ‘프리미엄’ 음성을 골라 보세요. 고르면 바로 들려 드려요.</small>
+  <div class="row" style="cursor:auto;display:block"><b>녹음 음성</b><small id="voxDesc"></small>
+    <div class="vox-bar" id="voxBar" hidden><span></span></div>
+    <div class="vox-act"><button type="button" class="btn ghost" data-act="voxDl" id="voxBtn">내려받기</button><button type="button" class="text-btn" data-act="voxDel" id="voxDel" hidden>지우기</button></div>
+  </div>
+  <label class="row"><span><b>녹음 음성으로 듣기</b><small>내려받은 녹음 음성으로 읽어요. 무음 모드에서는 소리가 나지 않고, 소리가 날 때는 틀어 둔 음악이 멈춰요. 끄면 기기 음성으로 읽어요.</small></span><span class="switch"><input type="checkbox" data-set="voxOn"><span class="knob"></span></span></label>
+  <div class="row" style="cursor:auto;display:block"><b>기기 음성</b><small>녹음 음성이 없을 때 읽는 목소리예요. 발음이 끊기거나 기계음 같으면 ‘고품질’이나 ‘프리미엄’ 음성을 골라 보세요. 고르면 바로 들려 드려요.</small>
     <select id="voiceSel" class="vsel" aria-label="일본어 음성"></select>
   </div>
-  <a class="row linkrow" href="voice-test.html" style="text-decoration:none"><span><b>음성 테스트</b><small>녹음 파일 음성과 지금 음성을 비교하고, 재생할 때 음악이 멈추는지 확인해요.</small></span></a>
-  <div class="row" style="cursor:auto"><span><b>읽는 방식</b><small>‘후리가나대로’는 화면의 읽기 그대로 발음해요. ‘자연스럽게’는 억양이 더 자연스럽지만 가끔 다르게 읽을 수 있어요.</small></span><div class="seg sm" id="readSeg"><button type="button" data-readmode="exact">후리가나대로</button><button type="button" data-readmode="natural">자연스럽게</button></div></div>
+  <div class="row" style="cursor:auto"><span><b>읽는 방식</b><small>기기 음성에만 적용돼요. ‘후리가나대로’는 화면의 읽기 그대로, ‘자연스럽게’는 억양이 더 자연스럽지만 가끔 다르게 읽어요.</small></span><div class="seg sm" id="readSeg"><button type="button" data-readmode="exact">후리가나대로</button><button type="button" data-readmode="natural">자연스럽게</button></div></div>
   <label class="row"><span><b>천천히 읽기</b><small>발음 듣기 속도를 느리게 해요.</small></span><span class="switch"><input type="checkbox" data-set="slow"><span class="knob"></span></span></label>
   <label class="row"><span><b>정답이면 자동으로 넘어가기</b><small>문제를 맞히면 잠깐 보여 주고 다음 문제로 가요. 틀리면 기다려요.</small></span><span class="switch"><input type="checkbox" data-set="autoNext"><span class="knob"></span></span></label>
   <div class="row" style="cursor:auto"><span><b>카드 앞면</b><small>복습 카드에서 먼저 보여 줄 쪽이에요.</small></span><div class="seg sm" id="frontSeg"><button type="button" data-front="ja">일본어</button><button type="button" data-front="ko">뜻</button></div></div>
@@ -859,7 +867,8 @@ body.no-omit .omit{display:none}
     <p class="fine">복습 간격: ‘모름’은 다음 날, ‘애매’는 지금 간격의 절반 뒤, ‘앎’은 1일 → 3일 → 1주 → 2주 → 1달 → 2달처럼 점점 길게 다시 보여 줘요. 2주 간격에 도달하면 외운 단어로 표시돼요.</p>
     <p class="fine">N5·N4 구분은 시중 학습 자료를 참고한 대략적인 기준이에요. JLPT는 공식 단어 목록을 공개하지 않아요.</p>
     <p class="ver" id="verLine"></p>
-    <p class="fine">발음은 기기에 설치된 일본어 음성으로 재생돼요. 학습 기록과 설정은 지금 쓰는 기기의 브라우저에만 저장돼요. 다른 기기로 옮기려면 ‘기록 백업’을 쓰세요.</p>
+    <p class="fine" lang="ja">녹음 음성: VOICEVOX:WhiteCUL, VOICEVOX:玄野武宏</p>
+    <p class="fine">발음은 내려받은 녹음 음성이나 기기에 설치된 일본어 음성으로 재생돼요. 학습 기록과 설정은 지금 쓰는 기기의 브라우저에만 저장돼요. 다른 기기로 옮기려면 ‘기록 백업’을 쓰세요.</p>
   </div>
 </div>
 <div class="sheet" id="pickSheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
@@ -1093,7 +1102,7 @@ const scopeLabel = s => `${catLabel(s.cat)}${s.cat !== 'all' ? ' / ' + groupName
 
 /* ---------- state & storage ---------- */
 const KEY = 'jp-vocab-v2', OLD = 'jp-vocab-v1';
-const settings = { furi:true, hideMeaning:false, showEx:true, slow:false, hideLearned:false, autoSpeak:false, front:'ja', newPerDay:10, palette:'latte', fontSize:'m', voiceURI:'', readMode:'exact', dlgReg:'p', showOmit:true, sessionSize:20, expand:false, listenMeaning:true, listenExample:true, dailyLen:10, autoNext:true };
+const settings = { furi:true, hideMeaning:false, showEx:true, slow:false, hideLearned:false, autoSpeak:false, front:'ja', newPerDay:10, palette:'latte', fontSize:'m', voiceURI:'', readMode:'exact', dlgReg:'p', showOmit:true, sessionSize:20, expand:false, listenMeaning:true, listenExample:true, dailyLen:10, autoNext:true, voxOn:true };
 let srs = {}, days = [], counts = {}, intro = {}, fav = {}, wrong = {};
 let dailyDay = 0;
 let cvDone = {};         // ids of cards whose dialogue was answered right in conversation practice
@@ -1220,12 +1229,177 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-12-02 (33)';
+const APP_VERSION = '2026-12-02 (34)';
 let speakTimer = 0;
-const setDuck = () => { try{ if(navigator.audioSession && navigator.audioSession.type !== 'transient') navigator.audioSession.type = 'transient'; }catch(e){} };
-setDuck();
-function speak(text, rate){
-  setDuck();
+/* ---------- recorded voice: VOICEVOX clips, downloaded once and kept in IndexedDB ----------
+   Lookups use the written (kanji) form of what is spoken plus the speaker ('f' / 'm').
+   Anything without a clip falls back to the device voice. */
+const VOX_VER = 1, VOX_MB = 90, VOX_DIR = 'voice/';
+const VOX_SILENT = 'data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+const vox = { db:null, keys:null, audio:null, token:0, url:'', fin:null, played:false, busy:false, pct:0, err:'', part:0, arm:0 };
+let sayRole = 'f';          // set by sentSay() for the line about to be spoken, used once by speak()
+const cyrb53 = str => {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+};
+const voxOn = () => !!(settings.voxOn && vox.keys);
+const voxKey = (text, role) => { const h = cyrb53(text).toString(36), a = h + role, b = h + (role === 'm' ? 'f' : 'm'); return vox.keys.has(a) ? a : vox.keys.has(b) ? b : null; };
+function voxParts(text, role){
+  if(!voxOn() || !text) return null;
+  const segs = text.indexOf('　') >= 0 ? text.split('　') : [text];      // a two-line dialogue read in one go
+  const keys = segs.map((t, i) => voxKey(t, segs.length > 1 ? (i % 2 ? 'm' : 'f') : role));
+  return keys.every(Boolean) ? keys : null;
+}
+/* recorded clips play as 'transient-solo': silent while the phone is in silent mode, and other audio (music) stops
+   while a clip plays. The device voice is not affected by this setting. */
+const setAudioMode = () => { try{ if(navigator.audioSession){ const t = voxOn() ? 'transient-solo' : 'auto'; if(navigator.audioSession.type !== t) navigator.audioSession.type = t; } }catch(e){} };
+const idbReq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+function voxOpen(){
+  if(vox.db) return Promise.resolve(vox.db);
+  return new Promise((res, rej) => {
+    let r; try{ r = indexedDB.open('jp-vocab-voice', 1); }catch(e){ rej(e); return; }
+    r.onupgradeneeded = () => { const d = r.result; if(!d.objectStoreNames.contains('clip')) d.createObjectStore('clip'); if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta'); };
+    r.onsuccess = () => { vox.db = r.result; res(vox.db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+const voxMeta = async () => { const d = await voxOpen(); return (await idbReq(d.transaction('meta').objectStore('meta').get('state'))) || null; };
+const voxSetMeta = async m => { const d = await voxOpen(); await idbReq(d.transaction('meta', 'readwrite').objectStore('meta').put(m, 'state')); };
+const voxGet = async key => { try{ const d = await voxOpen(); return (await idbReq(d.transaction('clip').objectStore('clip').get(key))) || null; }catch(e){ return null; } };
+async function voxInit(){
+  try{
+    const m = await voxMeta();
+    if(m && m.v === VOX_VER && m.ready && m.keys) vox.keys = new Set(m.keys);
+    vox.part = m && m.v === VOX_VER && !m.ready ? (m.done || []).length : 0;
+  }catch(e){}
+  setAudioMode(); voxUI();
+}
+function voxUI(){
+  const desc = document.getElementById('voxDesc'), btn = document.getElementById('voxBtn'), del = document.getElementById('voxDel'), bar = document.getElementById('voxBar'); if(!desc) return;
+  const ready = !!vox.keys;
+  bar.hidden = !vox.busy; if(vox.busy) bar.firstElementChild.style.width = vox.pct + '%';
+  btn.hidden = ready || vox.busy; btn.textContent = vox.part ? '이어서 내려받기' : '내려받기';
+  del.hidden = vox.busy || !(ready || vox.part); del.textContent = vox.arm ? '한 번 더 누르면 지워요' : '지우기';
+  desc.textContent = vox.busy ? `내려받는 중이에요. ${vox.pct}% (끝날 때까지 이 화면을 켜 두세요)`
+    : vox.err ? vox.err
+    : ready ? `내려받았어요. 인터넷 없이도 들을 수 있어요. (약 ${VOX_MB}MB)`
+    : vox.part ? '내려받다가 멈췄어요. 받은 데까지는 남아 있어서 이어서 받을 수 있어요.'
+    : `미리 녹음해 둔 음성으로 들어요. 약 ${VOX_MB}MB를 한 번 내려받아요. Wi-Fi에서 받는 걸 권해요.`;
+}
+async function voxDownload(){
+  if(vox.busy) return;
+  vox.busy = true; vox.err = ''; vox.pct = 0; voxUI();
+  try{
+    try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+    const ir = await fetch(VOX_DIR + 'index.json?v=' + VOX_VER, { cache:'no-store' }); if(!ir.ok) throw new Error('http ' + ir.status);
+    const idx = await ir.json(); if(idx.v !== VOX_VER) throw new Error('version');
+    let m = await voxMeta();
+    if(!m || m.v !== VOX_VER){ await voxClear(true); m = { v:VOX_VER, done:[], ready:false }; await voxSetMeta(m); }
+    const total = idx.packs.reduce((t, p) => t + p.n, 0);
+    let got = idx.packs.reduce((t, p, i) => t + (m.done.includes(i) ? p.n : 0), 0);
+    const byPack = idx.packs.map(() => []);
+    for(const k in idx.clips){ const c = idx.clips[k]; byPack[c[0]].push([k, c[1], c[2]]); }
+    for(let i = 0; i < idx.packs.length; i++){
+      if(m.done.includes(i)) continue;
+      const res = await fetch(VOX_DIR + idx.packs[i].f + '?v=' + VOX_VER, { cache:'no-store' }); if(!res.ok) throw new Error('http ' + res.status);
+      let buf;
+      if(res.body && res.body.getReader){
+        const rd = res.body.getReader(), parts = []; let n = 0;
+        for(;;){ const { done, value } = await rd.read(); if(done) break; parts.push(value); n += value.length; vox.pct = Math.min(99, Math.floor((got + n) / total * 100)); voxUI(); }
+        const all = new Uint8Array(n); let o = 0; for(const p of parts){ all.set(p, o); o += p.length; }
+        buf = all.buffer;
+      }else buf = await res.arrayBuffer();
+      if(buf.byteLength !== idx.packs[i].n) throw new Error('size');
+      /* the file must be byte-for-byte what was recorded: clip positions depend on it */
+      if(idx.packs[i].h && window.crypto && crypto.subtle){
+        const dg = new Uint8Array(await crypto.subtle.digest('SHA-256', buf)); let hex = '';
+        for(let j = 0; j < dg.length; j++) hex += (dg[j] < 16 ? '0' : '') + dg[j].toString(16);
+        if(hex !== idx.packs[i].h) throw new Error('hash');
+      }
+      const d = await voxOpen(), list = byPack[i];
+      for(let at = 0; at < list.length; at += 400){
+        await new Promise((ok, no) => {
+          const tx = d.transaction('clip', 'readwrite'), st = tx.objectStore('clip');
+          for(const [k, off, len] of list.slice(at, at + 400)) st.put(buf.slice(off, off + len), k);
+          tx.oncomplete = ok; tx.onerror = tx.onabort = () => no(tx.error || new Error('idb'));
+        });
+      }
+      got += idx.packs[i].n; m.done.push(i); await voxSetMeta(m);
+      vox.pct = Math.min(99, Math.floor(got / total * 100)); voxUI();
+    }
+    m.ready = true; m.keys = Object.keys(idx.clips); await voxSetMeta(m);
+    vox.keys = new Set(m.keys); vox.part = 0; setAudioMode();
+    toast('녹음 음성을 다 내려받았어요.');
+  }catch(e){
+    const em = e && e.message || '';
+    vox.err = e && e.name === 'QuotaExceededError' ? '저장 공간이 부족해서 멈췄어요. 공간을 비운 뒤 다시 눌러 주세요.'
+      : /^http 404/.test(em) ? '녹음 음성 파일을 찾지 못했어요. voice 폴더가 같이 올라가 있는지 확인해 주세요.'
+      : (em === 'size' || em === 'hash' || em === 'version') ? '받은 음성 파일이 원본과 달라요. 다시 눌러 보고, 계속 같으면 voice 폴더를 다시 올려 주세요.'
+      : '내려받다가 멈췄어요. 인터넷 연결을 확인하고 다시 누르면 이어서 받아요.';
+    try{ const m2 = await voxMeta(); vox.part = m2 && m2.done ? m2.done.length : 0; }catch(e2){}
+  }
+  vox.busy = false; voxUI();
+}
+async function voxClear(quiet){
+  voxStop(); vox.keys = null; vox.part = 0; vox.err = '';
+  try{
+    const d = await voxOpen();
+    await new Promise((ok, no) => { const tx = d.transaction(['clip', 'meta'], 'readwrite'); tx.objectStore('clip').clear(); tx.objectStore('meta').clear(); tx.oncomplete = ok; tx.onerror = tx.onabort = () => no(tx.error); });
+  }catch(e){}
+  setAudioMode();
+  if(!quiet){ voxUI(); toast('녹음 음성을 지웠어요.'); }
+}
+function voxStop(){ vox.token++; if(vox.audio){ try{ vox.audio.pause(); }catch(e){} } if(vox.fin) vox.fin(true); }
+function stopSpeech(){ voxStop(); try{ speechSynthesis.cancel(); }catch(e){} }
+function voxPlayBuf(a, buf, rate){
+  return new Promise(res => {
+    let done = false, tm = 0;
+    const fin = ok => { if(done) return; done = true; clearTimeout(tm); a.onended = a.onerror = a.onplaying = null; if(vox.fin === fin) vox.fin = null; res(ok); };
+    vox.fin = fin;
+    try{
+      if(vox.url) URL.revokeObjectURL(vox.url);
+      vox.url = URL.createObjectURL(new Blob([buf], { type:'audio/mpeg' }));
+      a.onended = () => fin(true); a.onerror = () => fin(false); a.onplaying = () => { vox.played = true; };
+      a.src = vox.url; a.defaultPlaybackRate = rate; a.playbackRate = rate;
+      try{ a.preservesPitch = true; a.webkitPreservesPitch = true; }catch(e){}
+      tm = setTimeout(() => fin(true), 30000);
+      const p = a.play(); if(p && p.catch) p.catch(() => fin(false));
+    }catch(e){ fin(false); }
+  });
+}
+/* resolves true when the clips were played (or a newer request took over), false when they could not be played */
+function voxPlay(keys){
+  const my = ++vox.token;
+  try{ clearTimeout(speakTimer); speechSynthesis.cancel(); }catch(e){}
+  const a = vox.audio || (vox.audio = new Audio());
+  if(vox.fin) vox.fin(true);
+  setAudioMode();
+  /* the clip is read from storage first, which takes a moment; starting the element right now, inside the tap,
+     is what lets iOS play it afterwards */
+  if(!vox.played){ try{ a.src = VOX_SILENT; const p = a.play(); if(p && p.catch) p.catch(() => {}); }catch(e){} }
+  const rate = settings.slow ? 0.75 : 1;
+  return (async () => {
+    for(let i = 0; i < keys.length; i++){
+      const buf = await voxGet(keys[i]); if(my !== vox.token) return true;
+      if(!buf) return false;
+      const ok = await voxPlayBuf(a, buf, rate); if(my !== vox.token) return true;
+      if(!ok) return false;
+      if(i < keys.length - 1){ await sleep(300); if(my !== vox.token) return true; }
+    }
+    return true;
+  })();
+}
+function speak(text, rate, role){
+  role = role || sayRole; sayRole = 'f';
+  const keys = voxParts(text, role);
+  if(keys){ const my = vox.token + 1; voxPlay(keys).then(ok => { if(!ok && my === vox.token) speakDevice(text, rate); }); return; }
+  voxStop(); speakDevice(text, rate);
+}
+function speakDevice(text, rate){
+  setAudioMode();
   if(!('speechSynthesis' in window)){ toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요.'); return; }
   if(!jaVoice) findVoice();
   clearTimeout(speakTimer);
@@ -1242,7 +1416,15 @@ function speak(text, rate){
   else go();
   if(!jaVoice && !voiceWarned && speechSynthesis.getVoices().length){ voiceWarned = true; toast('이 기기에서 일본어 음성을 찾지 못했어요. 기기 설정에서 일본어 음성을 추가하면 정확하게 들려요.'); }
 }
-function speakAsync(text, lang){
+function speakAsync(text, lang, role){
+  role = role || sayRole; sayRole = 'f';
+  if(lang !== 'ko'){
+    const keys = voxParts(text, role);
+    if(keys){ const my = vox.token + 1; return voxPlay(keys).then(ok => (!ok && my === vox.token) ? speakAsyncDevice(text, lang) : undefined); }
+  }
+  return speakAsyncDevice(text, lang);
+}
+function speakAsyncDevice(text, lang){
   return new Promise(res => {
     if(!('speechSynthesis' in window) || !text){ res(); return; }
     let done = false, tm = 0;
@@ -1265,12 +1447,12 @@ function resumeBtn(extraStyle){
   return `<button type="button" class="btn outline block resume" data-act="resume"${extraStyle ? ` style="${extraStyle}"` : ''}><span class="rs-ic">${ICON.playSm}</span><span class="rs-txt"><b>이어서 하기</b><small>${esc(session.title)}: ${n}장 중 ${done}장 했어요</small><span class="rs-bar"><span style="width:${Math.round(done / n * 100)}%"></span></span></span></button>`;
 }
 const kanaSay = s => kana(s).replace(/\s*→\s*/g,'、').replace(/[・\/]/g,'、').replace(/〜/g,'').replace(/\s+/g,'');
-function dlgSay(it, reg){ const r = reg === 'c' ? 'c' : 'p'; return (it.d[r + 's'] || it.d[r].map(l => kana(stripOm(l[0])))).join('　'); }
+function dlgSay(it, reg){ const r = reg === 'c' ? 'c' : 'p'; if(voxOn()) return it.d[r].map(l => plain(stripOm(l[0]))).join('　'); return (it.d[r + 's'] || it.d[r].map(l => kana(stripOm(l[0])))).join('　'); }
 function sayText(it, which, reg){
   if(which === 'd' && it.d) return dlgSay(it, reg || settings.dlgReg);
   /* 'exact' (default): hand the engine our furigana readings, so what you hear always matches the card.
      'natural': keep kanji for smoother pitch accent, with readings swapped in only where a misreading is likely. */
-  if(settings.readMode !== 'natural'){
+  if(settings.readMode !== 'natural' && !voxOn()){
     /* sxe / sxw: kana-only text that the engine would misparse (はは read as "wawa", particle は as "ha"),
        so these keep the kanji, which carries the word boundaries */
     if(which === 'e') return it.sxe || kana(it.e);
@@ -1845,7 +2027,12 @@ function buildHTML(qq, answered){
 let sentCtx = { reg:'p', line:0 };
 const sentKo = (d, ctx) => d.d ? d.d[ctx.reg][ctx.line][1] : d.k;
 const sentJa = (d, ctx) => d.d ? d.d[ctx.reg][ctx.line][0] : d.e;
-const sentSay = (d, ctx) => d.d ? (d.d[ctx.reg + 's'] ? d.d[ctx.reg + 's'][ctx.line] : kana(stripOm(d.d[ctx.reg][ctx.line][0]))) : sayText(d, 'e');
+const sentSay = (d, ctx) => {
+  if(!d.d) return sayText(d, 'e');
+  sayRole = ctx.line % 2 ? 'm' : 'f';          // first speaker: woman's voice, second speaker: man's voice
+  if(voxOn()) return plain(stripOm(d.d[ctx.reg][ctx.line][0]));
+  return d.d[ctx.reg + 's'] ? d.d[ctx.reg + 's'][ctx.line] : kana(stripOm(d.d[ctx.reg][ctx.line][0]));
+};
 const qOk = (d, type) => type === 'order' ? orderLines(d).length > 0 : (type === 'reply' || type === 'role') ? !!d.d : type === 'build' ? buildOk(d) : type === 'conj' ? !!conj(d) : type === 'sentence' ? !!(d.d || (d.e && d.k)) : ((type === 'meaning' || type === 'reverse' || !d.w.includes('→')) && (type !== 'reading' || (hasKanji(d.w) && !d.w.includes('〜'))) && (type !== 'listen' || !d.w.includes('〜')));
 const quizPool = () => ITEMS.filter(it => inScope(it, qz) && qOk(it, qz.type));
 function distractors(it, type){
@@ -2114,10 +2301,10 @@ function renderTopic(){
   </div></div>`;
 }
 function stopTalk(){
-  talkToken++; try{ speechSynthesis.cancel(); }catch(e){}
+  talkToken++; stopSpeech();
   document.querySelectorAll('.tl.on, .talk-btns .pill.on').forEach(e => e.classList.remove('on'));
 }
-const talkSayText = l => l[2] || kana(stripOm(l[0]));
+const talkSayText = l => voxOn() ? plain(stripOm(l[0])) : (l[2] || kana(stripOm(l[0])));
 async function playTalk(i, shadow, btn){
   const was = btn.classList.contains('on'); stopTalk(); if(was) return;
   const my = talkToken, tk = TALKS[i]; btn.classList.add('on');
@@ -2127,7 +2314,7 @@ async function playTalk(i, shadow, btn){
     const el = document.querySelector(`[data-tl="${i}-${j}"]`); if(!el) return;
     document.querySelectorAll('.tl.on').forEach(e => e.classList.remove('on')); el.classList.add('on');
     const text = talkSayText(tk.lines[j]);
-    await speakAsync(text);
+    await speakAsync(text, 'ja', j % 2 ? 'm' : 'f');
     if(my !== talkToken) return;
     await sleep(shadow ? Math.max(1800, text.length * 280) : 350);     // "따라 말하기" leaves a gap as long as the line
   }
@@ -2188,7 +2375,7 @@ function pickOption(n){
   armAutoNext(qq, right);
   if(!autoOn()) {}
   else if(right && ty === 'reply') speak(sentSay(it, { reg:qq.ctx.reg, line:1 }));
-  else if(right && ty === 'conj') speak(kana(qq.ans));
+  else if(right && ty === 'conj') speak(voxOn() && vox.keys.has(cyrb53(qq.ans).toString(36) + 'f') ? qq.ans : kana(qq.ans));
   else if(right && ty !== 'listen' && ty !== 'sentence') speak(sayText(it, 'w'));
 }
 let autoT = 0;
@@ -2294,13 +2481,13 @@ function openPlayer(ids, title){
   player = { ids:ids.slice(), idx:0, title, playing:true, token:0 };
   const el = $('#player'); el.hidden = false; document.body.classList.add('playing', 'focus');
   if(settings.listenMeaning && !koVoice) toast('이 기기에서 한국어 음성을 찾지 못해서 뜻 읽기는 건너뛰어요.');
-  try{ speechSynthesis.cancel(); }catch(e){}
+  stopSpeech();
   playLoop();
 }
 function closePlayer(){
   if(!player) return;
   player.playing = false; player.token++; player = null;
-  try{ speechSynthesis.cancel(); }catch(e){}
+  stopSpeech();
   $('#player').hidden = true; $('#player').innerHTML = '';
   document.body.classList.remove('playing');
   render();
@@ -2324,12 +2511,12 @@ async function playLoop(){
 function playerStep(d){
   const p = player; if(!p) return;
   p.idx = Math.max(0, Math.min(p.ids.length - 1, p.idx + d));
-  p.token++; try{ speechSynthesis.cancel(); }catch(e){}
+  p.token++; stopSpeech();
   if(p.playing) playLoop(); else renderPlayer();
 }
 function playerToggle(){
   const p = player; if(!p) return;
-  if(p.playing){ p.playing = false; p.token++; try{ speechSynthesis.cancel(); }catch(e){} renderPlayer(); }
+  if(p.playing){ p.playing = false; p.token++; stopSpeech(); renderPlayer(); }
   else { p.playing = true; playLoop(); }
 }
 function renderPlayer(){
@@ -2486,7 +2673,7 @@ let openSheetId = null;
 function openSheet(id){
   if(id === 'settingsSheet'){
     document.querySelectorAll('#settingsSheet [data-set]').forEach(inp => { inp.checked = !!settings[inp.dataset.set]; });
-    syncSegs(); disarmReset(); findVoice();
+    syncSegs(); disarmReset(); findVoice(); voxUI();
     const vl = document.getElementById('verLine'); if(vl) vl.textContent = '버전 ' + APP_VERSION;
   }
   openSheetId = id;
@@ -2606,7 +2793,7 @@ document.addEventListener('click', e => {
   const tsl = t.closest('[data-tsl]');
   if(tsl){ const [a, b] = tsl.dataset.tsl.split('-'); const it = ITEMS[+a]; stopTalk(); tsl.classList.add('on'); if(it) speak(sentSay(it, { reg:settings.dlgReg, line:+b })); return; }
   const tln = t.closest('[data-tl]');
-  if(tln){ const [a, b] = tln.dataset.tl.split('-'); stopTalk(); tln.classList.add('on'); speak(talkSayText(TALKS[+a].lines[+b])); return; }
+  if(tln){ const [a, b] = tln.dataset.tl.split('-'); stopTalk(); tln.classList.add('on'); speak(talkSayText(TALKS[+a].lines[+b]), 0, +b % 2 ? 'm' : 'f'); return; }
   const rr = t.closest('[data-rolerate]');
   if(rr){ roleRate(+rr.dataset.rolerate); return; }
   const bt = t.closest('[data-btile]');
@@ -2725,6 +2912,11 @@ function doAction(a){
     case 'newQuiz': quiz = null; render(); break;
     case 'onbDone': closeOverlay('onb'); save(); render(); break;
     case 'openBackup': showBackup(); break;
+    case 'voxDl': voxDownload(); break;
+    case 'voxDel':
+      if(vox.arm){ clearTimeout(vox.arm); vox.arm = 0; voxClear(); }
+      else { vox.arm = setTimeout(() => { vox.arm = 0; voxUI(); }, 4000); voxUI(); }
+      break;
     case 'bkCopy': bkCopy(); break;
     case 'bkFile': bkFile(); break;
     case 'bkImport': bkImport(); break;
@@ -2740,7 +2932,9 @@ $('#backdrop').addEventListener('click', closeSheet);
 $('#settingsSheet').addEventListener('change', e => {
   if(e.target.id === 'voiceSel'){ settings.voiceURI = e.target.value; save(); findVoice(); speak('こんにちは。今日も日本語を勉強しましょう。'); return; }
   const inp = e.target.closest('[data-set]'); if(!inp) return;
-  settings[inp.dataset.set] = inp.checked; save(); render();
+  settings[inp.dataset.set] = inp.checked; save();
+  if(inp.dataset.set === 'voxOn'){ stopSpeech(); setAudioMode(); }
+  render();
 });
 viewEl.addEventListener('change', e => {
   const inp = e.target.closest('[data-set]'); if(!inp) return;
@@ -2810,6 +3004,7 @@ $('#settingsBtn').innerHTML = ICON.gear;
 
 load();
 findVoice();
+voxInit();
 routeFromHash();
 render();
 if(firstRun) showOnb();

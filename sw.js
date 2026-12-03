@@ -1,6 +1,6 @@
 // 일본어 단어장: 오프라인 실행용 서비스 워커
 // 단어장을 고친 뒤에는 아래 버전 이름을 바꾸면 예전 캐시가 정리돼요.
-const CACHE = 'jp-vocab-v48';
+const CACHE = 'jp-vocab-v49';
 const CORE = ['./', 'index.html', 'manifest.webmanifest?v=40', 'favicon-32.png?v=40', 'icon-180.png?v=40', 'icon-192.png?v=40', 'icon-512.png?v=40'];
 
 self.addEventListener('install', e => {
@@ -21,8 +21,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // 소리 파일: 서비스 워커를 거치지 않고 바로 받아요. (아이폰은 소리 파일을 나눠서 받기 때문에)
   if (req.headers.has('range') || /\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)) return;
-  // 음성 테스트용 묶음 파일: 저장해 두지 않고 그때그때 받아요.
-  if (/voice-test-data/.test(url.pathname)) return;
+  // 녹음 음성 묶음 파일: 앱이 직접 받아서 기기에 따로 저장하니까 여기서는 건드리지 않아요.
+  if (/\/voice\//.test(url.pathname)) return;
   // 페이지: 인터넷이 되면 저장본을 거치지 않고 항상 최신 파일을 받고, 안 되면 저장해 둔 버전을 열어요.
   if (req.mode === 'navigate') {
     const isApp = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname);
