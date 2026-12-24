@@ -490,6 +490,21 @@ body.no-omit .omit{display:none}
 .thero-top{margin-bottom:14px} .rvhero .tk-list{margin-bottom:14px}
 .qtype{min-height:52px;justify-content:center}
 @media (max-width:899px){ .home{grid-template-columns:minmax(0,1fr)} }
+button.tk{width:100%;padding:0;border-width:0 0 1.5px;border-style:dashed;border-color:var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.tk-e{flex:none;width:16px;height:16px;display:flex;margin-left:-4px} .tk-e svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+button.tk:active{opacity:.6}
+button.field.fbtn{width:100%;border:0;border-top:1.5px dashed var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;padding:12px 0}
+button.field.fbtn.first{border-top:0;padding-top:0}
+.btn.two{flex-direction:column;gap:1px;height:auto;min-height:54px;padding:8px 16px} .btn.two .btn-sub{margin-left:0}
+.dp-scope{margin-top:14px}
+@media (max-width:359px){ .field{gap:8px} .field > span:first-child b{white-space:nowrap} .field .seg.sm button, .row .seg.sm button{padding:0 7px} .row:has(.seg) > span:first-child b{white-space:nowrap} }
+.fbtn > span:first-child{flex:none}
+.fbtn .fv{flex:1;min-width:0;text-align:right;color:var(--muted);font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbtn:active{opacity:.6}
+.panel .field.sep{border-top:1.5px dashed var(--line);padding-top:12px}
+.hero .dlen{padding-bottom:12px} .hero .fbtn{padding-bottom:14px}
+.pk-lv{border-top:0;padding:12px 0 6px}
+.hrow:nth-child(4)::before{background:var(--p4)} .hrow:nth-child(5)::before{background:var(--p5)}
 .week .day{flex:0 1 36px;min-width:0} .week .day .dot{width:100%;max-width:36px;height:auto;aspect-ratio:1}
 
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:var(--paper);padding:11px 16px;border-radius:12px;font-size:.9rem;max-width:min(92vw,440px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;text-align:center}
@@ -544,7 +559,6 @@ body.no-omit .omit{display:none}
 
 /* daily session */
 .hero-nums.three{gap:22px} .hero .dlen{border-top:0;padding:10px 0 12px}
-.hlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .hlinks .pill svg{width:16px;height:16px}
 .done .dstats{margin-top:14px;text-align:left}
 
 /* ===== 2026-11 redesign: warm paper, one quiet accent, study-first ===== */
@@ -598,7 +612,7 @@ body.no-omit .omit{display:none}
 /* today */
 .tk-list{display:flex;flex-direction:column}
 .tk{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)} .tk:last-child{border-bottom:0}
-.tk-ic{flex:none;width:22px;height:22px} .tk-n{flex:1;font-size:1rem} .tk-c{font-size:.94rem;color:var(--muted);font-variant-numeric:tabular-nums}
+ .tk-n{flex:1;font-size:1rem} .tk-c{font-size:.94rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .tk.now .tk-n{font-weight:700} .tk.now .tk-c{color:var(--text);font-weight:600} .tk.done .tk-n{color:var(--muted)}
 .hero .dlen{border-top:1px solid var(--line);padding:12px 0 14px}
 /* talk tab */
@@ -858,8 +872,9 @@ body.no-omit .omit{display:none}
   <label class="row"><span><b>정답이면 자동으로 넘어가기</b></span><span class="switch"><input type="checkbox" data-set="autoNext"><span class="knob"></span></span></label>
   <div class="row" style="cursor:auto"><span><b>카드 앞면</b></span><div class="seg sm" id="frontSeg"><button type="button" data-front="ja">일본어</button><button type="button" data-front="ko">뜻</button></div></div>
   <div class="row" style="cursor:auto"><span><b>한 번에 볼 카드</b></span><div class="seg sm" id="sessSeg"><button type="button" data-sesssize="10">10</button><button type="button" data-sesssize="20">20</button><button type="button" data-sesssize="30">30</button><button type="button" data-sesssize="0">전체</button></div></div>
+  <div class="row" style="cursor:auto"><span><b>학습 길이</b></span><div class="seg sm" id="dlenSeg"><button type="button" data-dailylen="5">5분</button><button type="button" data-dailylen="10">10분</button><button type="button" data-dailylen="15">15분</button></div></div>
   <div class="row" style="cursor:auto"><span><b>하루 새 단어</b></span><div class="seg sm" id="newSeg"><button type="button" data-newper="5">5</button><button type="button" data-newper="10">10</button><button type="button" data-newper="20">20</button><button type="button" data-newper="30">30</button></div></div>
-  <button type="button" class="row linkrow" data-act="goStudySet"><span><b>새 단어 범위와 카드 복습</b></span></button>
+  <button type="button" class="row linkrow" data-act="pickScopeSet"><span><b>새 단어 범위</b><small id="setScope"></small></span></button>
   <button type="button" class="row linkrow" data-act="openBackup"><span><b>기록 백업</b><small>다른 기기로 옮길 때 써요.</small></span></button>
   <div class="sheet-foot">
     <button type="button" class="danger" id="resetBtn" data-act="reset">학습 기록 지우기</button>
@@ -1111,6 +1126,7 @@ const KEY = 'jp-vocab-v2', OLD = 'jp-vocab-v1';
 const settings = { furi:true, hideMeaning:false, showEx:true, slow:false, hideLearned:false, autoSpeak:false, front:'ja', newPerDay:10, palette:'latte', fontSize:'m', voiceURI:'', readMode:'exact', dlgReg:'p', showOmit:true, sessionSize:20, expand:false, listenMeaning:true, listenExample:true, dailyLen:10, autoNext:true, voxOn:true };
 let srs = {}, days = [], counts = {}, intro = {}, fav = {}, wrong = {};
 let dailyDay = 0;
+let hp = {};                // parts of today's study done one by one from the home screen: { d:day, n:1, r:1, c:1 }
 let cvDone = {};         // ids of cards whose dialogue was answered right in conversation practice
 let pracOpen = false;        // the last day a daily session was finished
 let undoStack = [], player = null, pendingJump = null;
@@ -1136,6 +1152,7 @@ function load(){
       if(d.srs && typeof d.srs === 'object') Object.keys(d.srs).forEach(id => { const v = d.srs[id]; if(BYID[id] && Array.isArray(v) && v.length === 2) srs[id] = v; });
       if(Array.isArray(d.days)) days = d.days.filter(n => typeof n === 'number');
       if(typeof d.dd === 'number') dailyDay = d.dd;
+      if(d.hp && typeof d.hp === 'object') hp = d.hp;
       if(d.cv && typeof d.cv === 'object') cvDone = d.cv;
       /* an unfinished run from today is kept; anything older, or pointing at cards that no longer exist, is dropped */
       if(d.q && d.q.day === today() && Array.isArray(d.q.qs) && d.q.qs.every(x => x && BYID[x.id]) && (!d.q.learnIds || d.q.learnIds.every(id => BYID[id])) && (d.q.intro || d.q.idx < d.q.qs.length)) quiz = d.q;
@@ -1165,7 +1182,7 @@ function load(){
 }
 function trimMap(m){ const t = today(); const out = {}; Object.keys(m).forEach(k => { if(+k > t - 60) out[k] = m[k]; }); return out; }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({ uiv:2, ob:1, dd:dailyDay, cv:cvDone, q:(quiz && !quiz.done ? Object.assign(quiz, { day:quiz.day || today() }) : null), settings, srs, days:days.slice(-400), counts:trimMap(counts), intro:trimMap(intro), fav, wrong, ui, rv, qz, session })); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({ uiv:2, ob:1, dd:dailyDay, hp, cv:cvDone, q:(quiz && !quiz.done ? Object.assign(quiz, { day:quiz.day || today() }) : null), settings, srs, days:days.slice(-400), counts:trimMap(counts), intro:trimMap(intro), fav, wrong, ui, rv, qz, session })); }catch(e){}
 }
 
 /* ---------- spaced repetition ---------- */
@@ -1235,7 +1252,7 @@ function fillVoiceSelect(){
   sel.value = settings.voiceURI && ja.some(v => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
 }
 if('speechSynthesis' in window){ findVoice(); try{ speechSynthesis.addEventListener('voiceschanged', findVoice); }catch(e){ speechSynthesis.onvoiceschanged = findVoice; } }
-const APP_VERSION = '2026-12-24 (41)';
+const APP_VERSION = '1.0.0';
 let speakTimer = 0;
 /* ---------- recorded voice: VOICEVOX clips, downloaded once and kept in IndexedDB ----------
    Lookups use the written (kanji) form of what is spoken plus the speaker ('f' / 'm').
@@ -1592,7 +1609,7 @@ ICON.talk = ICON.home.replace(/>[\s\S]*<\/svg>/, '><path d="M21 12a8 8 0 0 1-12 
 function renderTabbar(){
   const due = dueItems().length;
   const tb = [['home','오늘',ICON.home],['quiz','연습',ICON.quiz],['words','단어장',ICON.book]];
-  $('#tabbar').innerHTML = tb.map(([k, label, ic]) => `<button type="button" data-go="${k}" ${view === k || (k === 'words' && view === 'kana') ? 'aria-current="page"' : ''}>${ic}<span>${label}</span>${k === 'home' && due ? `<span class="badge">${due > 99 ? '99+' : due}</span>` : ''}</button>`).join('');
+  $('#tabbar').innerHTML = tb.map(([k, label, ic]) => `<button type="button" data-go="${k}" ${view === k || (k === 'words' && view === 'kana') || (k === 'home' && view === 'review') ? 'aria-current="page"' : ''}>${ic}<span>${label}</span>${k === 'home' && due ? `<span class="badge">${due > 99 ? '99+' : due}</span>` : ''}</button>`).join('');
 }
 function renderHeader(){
   const tp = view === 'quiz' && !quiz && talkTopic ? TOPICS.find(x => x.key === talkTopic) : null;
@@ -1661,6 +1678,7 @@ function renderHome(){
     <section class="panel hlist">
       <button type="button" class="hrow" data-go="kana"><span>히라가나·가타카나 표</span><b lang="ja">あ·ア</b></button>
       <button type="button" class="hrow" data-act="learnGram"><span>문형 배우기</span><b>${ITEMS.filter(it => it.cat === 'gram' && srs[it.id]).length} / ${ITEMS.filter(it => it.cat === 'gram').length}</b></button>
+      <button type="button" class="hrow" data-go="review"><span>카드 복습</span><b class="${due ? 'hot' : ''}">${due}</b></button>
       <button type="button" class="hrow" data-mine="wrong"><span>오답 노트</span><b class="${Object.keys(wrong).length ? 'hot' : ''}">${Object.keys(wrong).length}</b></button>
       <button type="button" class="hrow" data-mine="fav"><span>즐겨찾기</span><b>${Object.keys(fav).length}</b></button>
     </section>
@@ -1821,13 +1839,14 @@ function rateCurrent(r){
   undoStack.push({ s:JSON.stringify(s), id, t, srs:srs[id] ? srs[id].slice() : null, counts:counts[t], intro:intro[t], hadDay:days.includes(t), wrong:wrong[id] ? { n:wrong[id].n, d:wrong[id].d } : null });
   if(undoStack.length > 30) undoStack.shift();
   rate(id, r); s.stats[r]++;
+  if(s.kind === 'review') rvMark();
   if(r === 0) noteWrong(id); else if(r === 2) noteRight(id);
   if(r === 0){
     if(!s.missed.includes(id)) s.missed.push(id);
     if((s.requeued[id] || 0) < 2){ s.requeued[id] = (s.requeued[id] || 0) + 1; s.queue.splice(Math.min(s.idx + 4, s.queue.length), 0, id); }
   }
   s.idx++; revealed = false;
-  if(s.idx >= s.queue.length) s.done = true;
+  if(s.idx >= s.queue.length){ s.done = true; if(s.home) homePart('r'); }
   save(); render();
   speakFront();
 }
@@ -1902,21 +1921,13 @@ function renderReview(){
   const resume = session && !session.done && session.idx < session.queue.length;
   viewEl.innerHTML = `<div class="wrap narrow"><div class="stack">
     <section class="panel rvhero">
-      <div class="tk-list">${[['복습할 카드', due, '장'], ['새 단어', nl, '개']].map(([name, n, unit], k) => { const st = n ? (k === 0 || !due ? 'now' : 'todo') : 'done'; return `<div class="tk ${st === 'done' ? 'fin' : st}">${tkIcon(st)}<span class="tk-n">${name}</span><span class="tk-c">${n ? n + unit : '완료'}</span></div>`; }).join('')}</div>
-      ${heroBtns(due, nl)}
-      ${resume ? resumeBtn('margin-top:10px') : ''}
+      <div class="tk-list">${[['복습할 카드', due, '장', rvDid()], ['새 단어', nl, '개', (intro[today()] || 0) > 0]].map(([name, n, unit, did], k) => { const st = n ? (k === 0 || !due ? 'now' : 'todo') : did ? 'done' : 'todo'; return `<div class="tk ${st === 'done' ? 'fin' : st}"${st === 'now' ? ' aria-current="step"' : ''}><span class="tk-n">${name}</span><span class="tk-c">${st === 'done' ? '완료' : k === 1 && n ? `오늘 ${n}개 남음` : n + unit}</span>${tkEnd(st === 'done' ? 'done' : '')}</div>`; }).join('')}</div>
+      ${rvPaused() ? resumeBtn() + (nl ? `<button type="button" class="btn outline block" style="margin-top:10px" data-act="startLearn">새 단어 배우기</button>` : '') : heroBtns(due, nl)}
+      ${resume && !rvPaused() ? resumeBtn('margin-top:10px') : ''}
     </section>
     <section class="panel">
-      <h2 class="ph">새 단어 범위</h2>
-      <button type="button" class="scope-btn" data-act="pickReview"><span>${esc(catLabel(rv.cat))}${rv.cat !== 'all' ? ' / ' + esc(groupName(rv.cat, rv.group)) : ''}</span>${ICON.down}</button>
-      <div class="field" style="margin-top:12px"><span><b>레벨</b></span><div class="seg sm">${['all','N5','N4'].map(l => `<button type="button" data-rvlevel="${l}" aria-pressed="${rv.level === l}">${l === 'all' ? '전체' : l}</button>`).join('')}</div></div>
-      <div class="field"><span><b>한 번에 볼 카드</b></span><div class="seg sm">${[10,20,30,0].map(n => `<button type="button" data-sesssize="${n}" aria-pressed="${settings.sessionSize === n}">${n || '전체'}</button>`).join('')}</div></div>
-      <div class="field"><span><b>하루 새 단어</b><small>오늘 ${intro[today()] || 0}개 시작했어요</small></span><div class="seg sm">${[5,10,20,30].map(n => `<button type="button" data-newper="${n}" aria-pressed="${settings.newPerDay === n}">${n}</button>`).join('')}</div></div>
-    </section>
-    <section class="panel">
-      <h2 class="ph">카드 설정</h2>
-      <div class="field"><span><b>앞면</b></span><div class="seg sm"><button type="button" data-front="ja" aria-pressed="${settings.front === 'ja'}">일본어</button><button type="button" data-front="ko" aria-pressed="${settings.front === 'ko'}">뜻</button></div></div>
-      <label class="field" style="cursor:pointer"><span><b>자동으로 소리 내기</b><small>카드나 문제가 나올 때 읽어 줘요</small></span><span class="switch"><input type="checkbox" data-set="autoSpeak" ${settings.autoSpeak ? 'checked' : ''}><span class="knob"></span></span></label>
+      ${scopeRow('first')}
+      <div class="field sep"><span><b>한 번에 볼 카드</b></span><div class="seg sm">${[10,20,30,0].map(n => `<button type="button" data-sesssize="${n}" aria-pressed="${settings.sessionSize === n}">${n || '전체'}</button>`).join('')}</div></div>
     </section>
   </div></div>`;
 }
@@ -2051,6 +2062,7 @@ function buildCheck(){
   const conv = !!CONV[qq.type];
   if(qq.ok){ quiz.score++; if(qq.rv){ rate(qq.id, 2); quiz.stat.rvOk++; } else markStudy(false); if(conv) cvDone[qq.id] = 1; else noteRight(qq.id); }
   else { quiz.wrong.push(qq.id); if(conv) markStudy(false); else { rate(qq.id, 0); noteWrong(qq.id); } learnMiss(qq); }
+  if(qq.rv) rvMark();
   save(); renderQuiz(); renderTabbar();
   armAutoNext(qq, qq.ok);
   if(qq.ok && autoOn()) speak(conv ? sentSay(BYID[qq.id], qq.ctx) : sayText(BYID[qq.id], 'w'));
@@ -2160,7 +2172,7 @@ function learnGram(){
 }
 function startLearn(list, gram){
   const ids = list || newPool().slice(0, Math.min(newLeft(), LEARN_N)).map(it => it.id);
-  if(!ids.length){ toast(newPool().length ? '오늘의 새 단어를 모두 배웠어요. 설정의 ‘새 단어 범위와 카드 복습’에서 하루 새 단어 수를 늘릴 수 있어요.' : '이 범위의 단어를 모두 시작했어요. 설정의 ‘새 단어 범위와 카드 복습’에서 범위를 바꿔 보세요.'); return; }
+  if(!ids.length){ toast(newPool().length ? '오늘의 새 단어를 모두 배웠어요. 설정의 ‘하루 새 단어’에서 수를 늘릴 수 있어요.' : '이 범위의 단어를 모두 시작했어요. ‘새 단어 범위’를 바꿔 보세요.'); return; }
   quiz = { type:'meaning', learn:true, gram:!!gram, learnIds:ids, intro:{ idx:0 }, qs:[], idx:0, score:0, wrong:[], done:false, requeued:{} };
   if(view !== 'quiz') location.hash = 'quiz'; else render();
   window.scrollTo(0, 0);
@@ -2238,6 +2250,27 @@ function startDaily(){
   if(!autoOn()) {} else if(quiz.intro) speak(sayText(BYID[quiz.learnIds[0]], 'w')); else speakQuestion();
 }
 function dailyFinish(){ const t = today(); dailyDay = t; if(!days.includes(t)) days.push(t); save(); }
+/* the three parts can also be done one at a time from the home screen; once all three are done the day counts as finished */
+function homePart(k){
+  const t = today(); if(hp.d !== t) hp = { d:t }; hp[k] = 1;
+  /* same tests the rows use: nothing left to learn or to review also counts as done */
+  const nw = hp.n || (newLeft() === 0 && (intro[t] || 0) > 0), rvd = hp.r || (dueItems().length === 0 && (counts[t] || 0) > 0);
+  if(nw && rvd && hp.c) dailyFinish(); else save();
+}
+const homeDone = k => hp.d === today() && !!hp[k];
+const scopeRow = cls => `<button type="button" class="field fbtn${cls ? ' ' + cls : ''}" data-act="pickReview"><span><b>새 단어 범위</b></span><span class="fv">${esc(scopeLabel(rv))}</span>${tkEnd('go')}</button>`;
+const rvPaused = () => !!(session && session.kind === 'review' && !session.done && session.idx < session.queue.length);
+/* "완료" is shown for review only when a due card was really reviewed today (not just because nothing was due) */
+function rvMark(){ const t = today(); if(hp.d !== t) hp = { d:t }; hp.rv = 1; }
+const rvDid = () => homeDone('rv') || homeDone('r');
+const quizPaused = () => !!(quiz && !quiz.done);
+const quizName = () => quiz.daily ? '오늘의 학습' : quiz.learn ? (quiz.gram ? '문형 배우기' : '새 단어 배우기') : quiz.mixed ? '회화 연습' : '문제 풀기';
+const quizProg = () => quiz.intro ? `소개 ${quiz.intro.idx + 1} / ${quiz.learnIds.length}` : `${quiz.qs.length}문제 중 ${quiz.idx}문제 했어요`;
+/* a question run left half-way: the same card as the one for a card session */
+function quizResumeBtn(extraStyle){
+  const n = quiz.intro ? quiz.learnIds.length : quiz.qs.length, k = quiz.intro ? quiz.intro.idx : quiz.idx;
+  return `<button type="button" class="btn outline block resume" data-go="quiz"${extraStyle ? ` style="${extraStyle}"` : ''}><span class="rs-ic">${ICON.playSm}</span><span class="rs-txt"><b>이어서 하기</b><small>${esc(quizName() + ': ' + quizProg())}</small><span class="rs-bar"><span style="width:${n ? Math.round(k / n * 100) : 0}%"></span></span></span></button>`;
+}
 function renderDailyDone(){
   const st = quiz.stat, t = today();
   const again = [...new Set(quiz.wrong)].filter(id => srs[id] && srs[id][0] === 1 && srs[id][1] === t + 1);
@@ -2255,23 +2288,27 @@ function renderDailyDone(){
   </div></div>`;
 }
 const MOCHI = '<svg class="mochi" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="23" rx="17" ry="14" fill="#FFFFFF" stroke="#E6DFCF" stroke-width="2"/><ellipse cx="20" cy="11" rx="6" ry="3.5" fill="#B7D9AE"/><circle cx="14.5" cy="22" r="1.9" fill="#3A3A33"/><circle cx="25.5" cy="22" r="1.9" fill="#3A3A33"/><ellipse cx="11" cy="27" rx="3" ry="1.8" fill="#FFC7CF"/><ellipse cx="29" cy="27" rx="3" ry="1.8" fill="#FFC7CF"/><path d="M18 26.5 q2 2 4 0" fill="none" stroke="#3A3A33" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const tkIcon = s => s === 'done'
-  ? `<svg class="tk-ic" viewBox="0 0 24 24" role="img" aria-label="완료"><circle cx="12" cy="12" r="10" style="fill:var(--btn)"/><path d="m7.5 12.5 3 3 6-7" style="fill:none;stroke:var(--btn-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg>`
-  : s === 'now' ? `<svg class="tk-ic" viewBox="0 0 24 24" role="img" aria-label="지금 할 차례"><circle cx="12" cy="12" r="9" style="fill:none;stroke:var(--ink);stroke-width:2.5"/><circle cx="12" cy="12" r="4" style="fill:var(--ink)"/></svg>`
-  : `<svg class="tk-ic" viewBox="0 0 24 24" role="img" aria-label="아직 안 함"><circle cx="12" cy="12" r="9" style="fill:none;stroke:var(--line-strong);stroke-width:1.5"/></svg>`;
+/* the mark at the end of a row: an arrow when tapping starts that part, a check when it is done, nothing otherwise (the slot keeps the counts in one column) */
+const tkEnd = k => `<span class="tk-e">${k === 'go' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg>' : k === 'done' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : ''}</span>`;
 function dailyHero(dueAll, resume){
   const pl = dailyPlan(), t = today(), done = dailyDay === t;
-  const rows = [['새 단어', pl.news.length, '개', done || (newLeft() === 0 && (intro[t] || 0) > 0)], ['복습', pl.due.length, '개', done || (dueAll === 0 && (counts[t] || 0) > 0)], ['회화 연습', pl.cv, '문제', done]];
+  const learned = (intro[t] || 0) > 0;
+  const rows = [['새 단어', pl.news.length, '개', homeDone('n') || (learned && (done || newLeft() === 0)), 'homeNew'], ['복습', pl.due.length, '개', rvDid() && (done || homeDone('r') || dueAll === 0), 'homeRv'], ['회화 연습', pl.cv, '문제', done || homeDone('c'), 'homeCv']];
+  /* a row can be tapped only when there is something to start: words to learn, cards due (or a review left half-way), questions */
+  const can = { homeNew:pl.news.length > 0, homeRv:pl.due.length > 0 || rvPaused(), homeCv:pl.cv > 0 };
   let now = false;
-  const list = rows.map(([name, n, unit, dn]) => { const st = dn ? 'done' : (!now && n > 0 ? (now = true, 'now') : 'todo'); return `<div class="tk ${st === 'done' ? 'fin' : st}">${tkIcon(st)}<span class="tk-n">${name}</span><span class="tk-c">${dn ? '완료' : n + unit}</span></div>`; }).join('');
+  const list = rows.map(([name, n, unit, dn, act]) => { const st = dn ? 'done' : (!now && n > 0 ? (now = true, 'now') : 'todo'); const go = can[act] && !dn;   // a finished row is not a button any more: more of it is under '조금 더 하기' or the other tabs
+    const inner = `<span class="tk-n">${name}</span><span class="tk-c">${dn ? '완료' : n + unit}</span>${tkEnd(dn ? 'done' : go ? 'go' : '')}`, cur = st === 'now' ? ' aria-current="step"' : '';
+    return go ? `<button type="button" class="tk ${st}" data-act="${act}"${cur}>${inner}</button>` : `<div class="tk ${st === 'done' ? 'fin' : st}"${cur}>${inner}</div>`; }).join('');
   return `<section class="panel hero"><span class="mochi-peek">${MOCHI}</span>
       <div class="tk-list">${list}</div>
       <div class="field dlen"><span><b>학습 길이</b></span><div class="seg sm">${[5, 10, 15].map(n => `<button type="button" data-dailylen="${n}" aria-pressed="${settings.dailyLen === n}">${n}분</button>`).join('')}</div></div>
-      ${quiz && !quiz.done ? `<button type="button" class="btn primary block" data-go="quiz">하던 문제 이어서 하기<small class="btn-sub">${quiz.intro ? '새 단어 소개 중' : (quiz.idx + 1) + ' / ' + quiz.qs.length}</small></button>` : ''}
-      <button type="button" class="btn ${quiz && !quiz.done ? 'outline' : 'primary'} block" ${quiz && !quiz.done ? 'style="margin-top:10px"' : ''} data-act="startDaily">${quiz && !quiz.done ? '새로 시작하기' : done ? '조금 더 하기' : '오늘의 학습 시작'}</button>
+      ${scopeRow()}
+      ${quizPaused() && quiz.daily
+        ? `<button type="button" class="btn primary block two" data-go="quiz"><span>오늘의 학습 이어서 하기</span><small class="btn-sub">${esc(quizProg())}</small></button>`
+        : `<button type="button" class="btn primary block" data-act="startDaily">${done ? '조금 더 하기' : '오늘의 학습 시작'}</button>`}
+      ${quizPaused() && !quiz.daily ? quizResumeBtn('margin-top:10px') : ''}
       ${resume ? resumeBtn('margin-top:10px') : ''}
-      <p class="scope" style="margin-top:12px">${dueAll > pl.due.length ? `복습할 단어가 모두 ${dueAll}개 있어요. ` : ''}새 단어 범위: ${esc(scopeLabel(rv))}</p>
-      <div class="hlinks"><button type="button" class="pill" data-go="review">${ICON.cardsSm}카드로 복습</button><button type="button" class="pill" data-act="startLearn">새 단어만 배우기</button></div>
     </section>`;
 }
 const heroBtns = (due, nl) => due
@@ -2364,12 +2401,12 @@ function talkTop(){
         return `<button type="button" class="ttile2" data-topic="${t.key}"><b>${t.name}</b><small>${dn ? `${dn}개 연습 · ` : ''}대화 ${list.length}개</small>${dn ? `<span class="tt-bar" aria-hidden="true"><i style="width:${Math.max(4, dn / list.length * 100)}%"></i></span>` : ''}</button>`; }).join('')}</div></section>`;
 }
 /* a mixed run of the three conversation exercises; words already studied come first */
-function startMixed(key){
+function startMixed(key, n){
   stopTalk();
   const base = key ? topicItems(key) : ITEMS.filter(it => it.d);
   const src = shuffle(base.filter(it => srs[it.id] && !cvDone[it.id])).concat(shuffle(base.filter(it => !srs[it.id] && !cvDone[it.id])), shuffle(base.filter(it => cvDone[it.id])));
   const order = ['reply', 'order', 'reply', 'role', 'order'], used = new Set(), qs = [];
-  for(let k = 0; qs.length < qz.count && k < 400; k++){
+  for(let k = 0; qs.length < (n || qz.count) && k < 400; k++){
     const ty = order[qs.length % order.length];
     const it = src.find(x => !used.has(x.id) && qOk(x, ty)); if(!it) break;
     used.add(it.id); qs.push(makeQ(it, ty));
@@ -2406,6 +2443,7 @@ function pickOption(n){
   const ty = qtOf(qq), conv = !!CONV[ty];        // sentence practice never moves a word's review date
   if(right){ quiz.score++; if(qq.rv){ rate(qq.id, 2); quiz.stat.rvOk++; } else markStudy(false); if(conv) cvDone[qq.id] = 1; else noteRight(qq.id); }
   else { quiz.wrong.push(qq.id); if(conv) markStudy(false); else { rate(qq.id, 0); noteWrong(qq.id); } learnMiss(qq); }
+  if(qq.rv) rvMark();
   save(); renderQuiz(); renderTabbar();
   armAutoNext(qq, right);
   if(!autoOn()) {}
@@ -2424,7 +2462,7 @@ function nextQuestion(){
   if(!quiz) return;
   clearTimeout(autoT);
   quiz.idx++;
-  if(quiz.idx >= quiz.qs.length){ quiz.done = true; if(quiz.learn) learnFinish(); if(quiz.daily) dailyFinish(); }
+  if(quiz.idx >= quiz.qs.length){ quiz.done = true; if(quiz.learn) learnFinish(); if(quiz.daily) dailyFinish(); if(quiz.home) homePart(quiz.home); }
   render();
   autoQ();
 }
@@ -2446,9 +2484,7 @@ function renderQuiz(){
       <details class="panel dprac"${pracOpen ? ' open' : ''}><summary><h2 class="ph">문제 유형 직접 고르기</h2></summary><div class="dp-body">
         <p class="dp-l">회화</p><div class="qtypes">${qtBtns('c')}</div>
         <p class="dp-l">단어</p><div class="qtypes">${qtBtns('w')}</div>
-        <p class="dp-l">범위</p>
-        <button type="button" class="scope-btn" data-act="pickQuiz"><span>${esc(catLabel(qz.cat))}${qz.cat !== 'all' ? ' / ' + esc(groupName(qz.cat, qz.group)) : ''}</span>${ICON.down}</button>
-        <div class="field"><span><b>레벨</b></span><div class="seg sm">${['all','N5','N4'].map(l => `<button type="button" data-qzlevel="${l}" aria-pressed="${qz.level === l}">${l === 'all' ? '전체' : l}</button>`).join('')}</div></div>
+        <button type="button" class="field fbtn dp-scope" data-act="pickQuiz"><span><b>범위</b></span><span class="fv">${esc(scopeLabel(qz))}</span>${tkEnd('go')}</button>
         <div class="field"><span><b>문제 수</b>${pool.length < qz.count ? `<small>이 범위에서는 ${pool.length}문제만 낼 수 있어요</small>` : ''}</span><div class="seg sm">${[10,20,30].map(n => `<button type="button" data-qcount="${n}" aria-pressed="${qz.count === n}">${n}</button>`).join('')}</div></div>
         <button type="button" class="btn primary block" data-act="startQuiz" ${pool.length ? '' : 'disabled'}>문제 시작</button>
       </div></details>
@@ -2467,7 +2503,7 @@ function renderQuiz(){
       ${quiz.wrong.length ? `<div class="wrong-list">${quiz.wrong.map(id => { const it = BYID[id]; return `<div class="wl"><span class="jp" lang="ja">${ruby(it.w)}</span><span>${esc(it.m)}</span></div>`; }).join('')}</div>` : ''}
       <div class="btns" style="margin-top:18px">
         ${quiz.wrong.length ? `<button type="button" class="btn outline block" data-act="retryQuiz">틀린 문제 다시 풀기</button>` : ''}
-        <button type="button" class="btn primary block" data-act="newQuiz">다른 연습 하기</button>
+        ${quiz.home ? `<button type="button" class="btn primary block" data-act="learnHome">오늘 화면으로</button>` : `<button type="button" class="btn primary block" data-act="newQuiz">다른 연습 하기</button>`}
       </div>
     </div></div>`;
     return;
@@ -2626,6 +2662,7 @@ function renderPicker(){
   const cats = (picker.target === 'words' ? [] : ['all']).concat(DATA.map(c => c.key), picker.target === 'review' ? [] : ['mine']);
   $('#pickTitle').textContent = picker.target === 'words' ? '묶음 고르기' : picker.target === 'review' ? '새 단어 범위' : '문제 범위';
   $('#pickBody').innerHTML = `<div class="cats">${cats.map(k => `<button type="button" class="chip" data-pcat="${k}" aria-pressed="${picker.cat === k}">${esc(catLabel(k))}</button>`).join('')}</div>`
+  + (picker.target !== 'words' ? `<div class="field pk-lv"><span><b>레벨</b></span><div class="seg sm">${['all','N5','N4'].map(l => `<button type="button" ${picker.target === 'review' ? 'data-rvlevel' : 'data-qzlevel'}="${l}" aria-pressed="${s.level === l}">${l === 'all' ? '전체' : l}</button>`).join('')}</div></div>` : '')
     + groupTiles(picker.cat, s.level || 'all', picker.cat === s.cat ? s.group : '', 'data-pgroup');
 }
 
@@ -2707,17 +2744,21 @@ function openSheet(id){
   if(id === 'settingsSheet'){
     document.querySelectorAll('#settingsSheet [data-set]').forEach(inp => { inp.checked = !!settings[inp.dataset.set]; });
     syncSegs(); disarmReset(); findVoice(); voxUI();
-    const vl = document.getElementById('verLine'); if(vl) vl.textContent = '버전 ' + APP_VERSION;
+    const vl = document.getElementById('verLine'); if(vl) vl.textContent = 'v' + APP_VERSION;
+    const sc = document.getElementById('setScope'); if(sc) sc.textContent = scopeLabel(rv);
   }
   openSheetId = id;
   $('#' + id).classList.add('open'); $('#backdrop').classList.add('open');
 }
 function closeSheet(){
   if(!openSheetId) return;
+  const was = openSheetId;
   $('#' + openSheetId).classList.remove('open'); $('#backdrop').classList.remove('open');
   openSheetId = null;
+  if(was === 'pickSheet' && picker && picker.back){ const b = picker.back; picker.back = null; openSheet(b); }   // the picker was opened from settings: go back there
 }
 function syncSegs(){
+  document.querySelectorAll('#settingsSheet [data-dailylen]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dailylen === settings.dailyLen)));
   document.querySelectorAll('[data-front]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.front === settings.front)));
   document.querySelectorAll('[data-newper]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.newper === settings.newPerDay)));
   document.querySelectorAll('[data-sesssize]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sesssize === settings.sessionSize)));
@@ -2842,9 +2883,9 @@ document.addEventListener('click', e => {
   const wl = t.closest('[data-wlevel]');
   if(wl){ ui.level = wl.dataset.wlevel; save(); renderHeader(); renderWordsBody(); window.scrollTo(0,0); return; }
   const rl = t.closest('[data-rvlevel]');
-  if(rl){ rv.level = rl.dataset.rvlevel; save(); render(); return; }
+  if(rl){ rv.level = rl.dataset.rvlevel; save(); render(); if(openSheetId === 'pickSheet') renderPicker(); return; }
   const ql = t.closest('[data-qzlevel]');
-  if(ql){ qz.level = ql.dataset.qzlevel; save(); render(); return; }
+  if(ql){ qz.level = ql.dataset.qzlevel; save(); render(); if(openSheetId === 'pickSheet') renderPicker(); return; }
   const qt = t.closest('[data-qtype]');
   if(qt){ qz.type = qt.dataset.qtype; save(); render(); return; }
   const qc = t.closest('[data-qcount]');
@@ -2858,7 +2899,7 @@ document.addEventListener('click', e => {
   const srg = t.closest('[data-setreg]');
   if(srg){ settings.dlgReg = srg.dataset.setreg; save(); render(); return; }
   const dln = t.closest('[data-dailylen]');
-  if(dln){ settings.dailyLen = +dln.dataset.dailylen; save(); render(); return; }
+  if(dln){ settings.dailyLen = +dln.dataset.dailylen; save(); syncSegs(); render(); return; }
   const np = t.closest('[data-newper]');
   if(np){ settings.newPerDay = +np.dataset.newper; save(); syncSegs(); if(view === 'review' || view === 'home') render(); return; }
   const fr = t.closest('[data-front]');
@@ -2899,7 +2940,7 @@ function doAction(a){
     case 'pickWords': openPicker('words'); break;
     case 'pickReview': openPicker('review'); break;
     case 'pickQuiz': openPicker('quiz'); break;
-    case 'practice': startSession('practice', wordsFiltered().map(it => it.id), q.trim() ? '검색 결과' : groupName(ui.cat, ui.group)); break;
+    case 'practice': startSession('practice', wordsFiltered().map(it => it.id), q.trim() ? '검색 결과' : ui.cat === 'mine' ? groupName(ui.cat, ui.group) : catLabel(ui.cat) + ' · ' + groupName(ui.cat, ui.group)); break;
     case 'quizHere': qz.cat = q.trim() ? 'all' : ui.cat; qz.group = q.trim() ? 'all' : ui.group; qz.level = ui.level; quiz = null; talkTopic = null; pracOpen = true; save(); location.hash = 'quiz'; break;
     case 'startReview': startReview(); break;
     case 'resume': if(session){ session.active = true; revealed = false; if(view !== 'review') location.hash = 'review'; else render(); } break;
@@ -2931,15 +2972,24 @@ function doAction(a){
     case 'roleShow': roleShow(); break;
     case 'roleSay': roleSay(); break;
     case 'buildClear': buildClear(); break;
-    case 'exitQuiz': { const wasLearn = quiz && (quiz.learn || quiz.daily); quiz = null; if(wasLearn) location.hash = 'home'; else render(); break; }
+    case 'exitQuiz': { const wasLearn = quiz && (quiz.learn || quiz.daily || quiz.home); quiz = null; if(wasLearn) location.hash = 'home'; else render(); break; }
     case 'startLearn': startLearn(); break;
+    /* home rows: each starts just its own part, with the amount the row shows */
+    case 'homeNew': { if(quizPaused() && quiz.home === 'n'){ location.hash = 'quiz'; break; } const pl = dailyPlan(); if(pl.news.length){ startLearn(pl.news.map(it => it.id)); if(quiz && quiz.learn) quiz.home = 'n'; } else startLearn(); break; }
+    case 'homeRv': {
+      if(rvPaused()){ session.active = true; revealed = false; location.hash = 'review'; break; }   // only a review left half-way; a paused wordbook card session is not "review"
+      const pl = dailyPlan();
+      if(pl.due.length){ startSession('review', pl.due.map(it => it.id), '오늘의 복습'); if(session) session.home = 1; save(); }
+      else toast('지금은 복습할 단어가 없어요.');
+      break; }
+    case 'homeCv': if(quizPaused() && quiz.home === 'c'){ location.hash = 'quiz'; break; } talkTopic = null; startMixed(null, dailyPlan().cv); if(quiz && quiz.mixed) quiz.home = 'c'; break;
     case 'learnGram': learnGram(); break;
     case 'startDaily': startDaily(); break;
     case 'startMixed': startMixed(talkTopic); break;
     case 'learnNext': learnStep(1); break;
     case 'learnPrev': learnStep(-1); break;
     case 'learnHome': quiz = null; location.hash = 'home'; break;
-    case 'retryQuiz': startQuiz([...new Set(quiz.wrong)], quiz.type); break;
+    case 'retryQuiz': { const h = quiz.home; startQuiz([...new Set(quiz.wrong)], quiz.type); if(quiz && h) quiz.home = h; break; }
     case 'topicBack': stopTalk(); talkTopic = null; render(); window.scrollTo(0, 0); break;
     case 'topicMore': topicShown += 20; render(); break;
     case 'newQuiz': quiz = null; render(); break;
@@ -2954,10 +3004,10 @@ function doAction(a){
     case 'bkFile': bkFile(); break;
     case 'bkImport': bkImport(); break;
     case 'bkClose': closeOverlay('bk'); break;
-    case 'goStudySet': closeSheet(); location.hash = 'review'; break;
+    case 'pickScopeSet': closeSheet(); openPicker('review'); picker.back = 'settingsSheet'; break;
     case 'reset':
       if(!resetArmed){ resetArmed = true; resetBtn.classList.add('armed'); resetBtn.textContent = '한 번 더 누르면 모두 지워져요'; clearTimeout(resetTimer); resetTimer = setTimeout(disarmReset, 4000); break; }
-      clearTimeout(resetTimer); dailyDay = 0; cvDone = {}; srs = {}; days = []; counts = {}; intro = {}; wrong = {}; session = null; quiz = null; undoStack = []; save(); disarmReset(); closeSheet(); render(); toast('학습 기록과 오답 노트를 지웠어요. 즐겨찾기는 그대로예요.');
+      clearTimeout(resetTimer); dailyDay = 0; hp = {}; cvDone = {}; srs = {}; days = []; counts = {}; intro = {}; wrong = {}; session = null; quiz = null; undoStack = []; save(); disarmReset(); closeSheet(); render(); toast('학습 기록과 오답 노트를 지웠어요. 즐겨찾기는 그대로예요.');
       break;
   }
 }
